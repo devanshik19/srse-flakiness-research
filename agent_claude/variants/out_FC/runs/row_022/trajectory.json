@@ -1,0 +1,544 @@
+{
+  "info": {
+    "model_stats": {
+      "instance_cost": 0.16232799999999997,
+      "api_calls": 4
+    },
+    "config": {
+      "agent": {
+        "system_template": "{{chatunitest_system}}\n{%- if condition in (\"FC\", \"FCV\") %}\n{%- set before, after = (\"@Before\", \"@After\") if junit == \"JUnit 4\" else (\"@BeforeEach\", \"@AfterEach\") %}\nThe tests may run in any order together with the project's other tests in the same JVM, so they must not change state that other tests see: if a test changes a static field, a singleton (e.g. an object returned by getInstance()), a system property, or any field set by reflection, save the original value before changing it (in {{before}}) and restore it in an {{after}} method.\n{%- endif %}\n{%- if condition == \"FCV\" %}\nEach test must pass no matter which tests ran before it: do not assume that shared state (static fields, singletons, system properties) is in its default state; set up the state your test needs in {{before}}.\n{%- endif %}\n\nYou can run bash commands with the bash tool, in the project's repository.\n",
+        "instance_template": "{{chatunitest_user}}\n\n## How to work\n\nYou are in the project's repository: {{project_root}} (JDK {{java}}, Maven offline).\nEvery bash command runs in a new shell starting in that directory. You can read any file of the\nproject (e.g. with cat, sed -n, grep) to find what you need.\n{%- if condition == \"T\" %}\n\nBefore writing your test, read the project's existing tests for this class:\n{{existing_test}}\nYour test class will be added to the project's test suite next to them.\n{%- endif %}\n{%- set n = 1 if condition in (\"F\", \"N\", \"FC\", \"FCV\") else 0 %}\n{% if condition in (\"F\", \"N\", \"FC\", \"FCV\") %}\n1. Read the project's existing tests first. They are in {{test_dir}}; read the ones you need.\n{%- if condition in (\"F\", \"FC\", \"FCV\") %}\n   Your test class will be added to the project's test suite next to them.\n{%- endif %}\n{%- endif %}\n{{1 + n}}. Write the {{junit}} test class `{{test_class}}` (package `{{package}}`) to\n   {{test_path}}\n   Do not change any other file of the project.\n{%- if condition != \"A\" %}\n   Text in your reply is not saved: write the test file with a bash command (e.g. `cat > {{test_path}} << 'EOF'`).\n{%- endif %}\n{{2 + n}}. Compile and run it with:\n   {{test_cmd}}\n{%- if condition in (\"A\", \"T\", \"F\", \"N\", \"FC\", \"FCV\") %}\n   Run only your own test class.\n{%- else %}\n   You can also run the module's whole test suite with:\n   {{suite_cmd}}\n{%- endif %}\n{{3 + n}}. Fix it until it compiles and its tests pass.\n{%- if condition in (\"FC\", \"FCV\") %}\n   If the test changes a static field, a singleton or a field set by reflection, save the original value and restore it in an {{\"@After\" if junit == \"JUnit 4\" else \"@AfterEach\"}} method.\n{%- endif %}\n{{4 + n}}. Then finish by running `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` as its own command.\n",
+        "step_limit": 40,
+        "cost_limit": 3.0,
+        "wall_time_limit_seconds": 3600,
+        "max_consecutive_format_errors": 3,
+        "output_path": "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/out_FC/runs/row_022/trajectory.json"
+      },
+      "agent_type": "minisweagent.agents.default.DefaultAgent",
+      "model": {
+        "model_name": "anthropic/claude-opus-5-5",
+        "model_kwargs": {
+          "drop_params": true
+        },
+        "litellm_model_registry": null,
+        "set_cache_control": null,
+        "cost_tracking": "default",
+        "format_error_template": "{{ error }}",
+        "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>The output was too long; showing the first and last 5000 characters.</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n",
+        "multimodal_regex": ""
+      },
+      "model_type": "minisweagent.models.litellm_model.LitellmModel",
+      "environment": {
+        "cwd": "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky",
+        "env": {
+          "JAVA_HOME": "/usr/lib/jvm/java-8-openjdk-amd64",
+          "PATH": "/usr/lib/jvm/java-8-openjdk-amd64/bin:/home/dev4nshi/.local/bin:/home/dev4nshi/bin:/home/dev4nshi/.local/bin:/home/dev4nshi/bin:/home/dev4nshi/.nvm/versions/node/v22.23.4/bin:/home/dev4nshi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_2.7.11.0_x64__8wekyb3d8bbwe:/mnt/c/Python314/Scripts/:/mnt/c/Python314/:/mnt/c/windows/system32:/mnt/c/windows:/mnt/c/windows/System32/Wbem:/mnt/c/windows/System32/WindowsPowerShell/v1.0/:/mnt/c/windows/System32/OpenSSH/:/mnt/c/ProgramData/chocolatey/bin:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/Git/cmd:/mnt/c/Users/Amita/.local/bin:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python313/Scripts/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python313/:/mnt/c/Users/Amita/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/Amita/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/Amita/AppData/Roaming/npm:/mnt/c/Users/Amita/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/snap/bin",
+          "PAGER": "cat",
+          "MANPAGER": "cat",
+          "LESS": "-R"
+        },
+        "timeout": 1800
+      },
+      "environment_type": "minisweagent.environments.local.LocalEnvironment"
+    },
+    "mini_version": "2.4.6",
+    "exit_status": "Submitted",
+    "submission": ""
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Please help me generate a whole JUnit test for a focal method in a focal class.\nI will provide the following information of the focal method:\n1. Required dependencies to import.\n2. The focal class signature.\n3. Source code of the focal method.\n4. Signatures of r methods and fields in the class.\nI will provide followotheing brief information if the focal method has dependencies:\n1. Signatures of dependent classes.\n2. Signatures of dependent methods and fields in the dependent classes.\nI need you to create a whole unit test using JUnit 4, ensuring optimal branch and line coverage. Compile without errors, and use reflection to invoke private methods. No additional explanations required.\nThe tests may run in any order together with the project's other tests in the same JVM, so they must not change state that other tests see: if a test changes a static field, a singleton (e.g. an object returned by getInstance()), a system property, or any field set by reflection, save the original value before changing it (in @Before) and restore it in an @After method.\n\nYou can run bash commands with the bash tool, in the project's repository."
+    },
+    {
+      "role": "user",
+      "content": "The focal method is `create(AISSentence[])` in the focal class `AISMessageFactory`, and their information is\n```net.sf.marineapi.ais.parser\nimport java.lang.reflect.Constructor;\nimport java.util.HashMap;\nimport java.util.Map;\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.util.Sixbit;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\npublic class AISMessageFactory {\nprivate static AISMessageFactory instance;\nprivate Map<Integer, Class<? extends AISMessage>> parsers;\npublic AISMessage create(AISSentence... sentences) {\n\n        AISMessageParser parser = new AISMessageParser(sentences);\n\n        if (!parsers.containsKey(parser.getMessageType())) {\n            String msg = String.format(\"no parser for message type %d\", parser.getMessageType());\n            throw new IllegalArgumentException(msg);\n        }\n\n        AISMessage result;\n        Class<? extends AISMessage> c = parsers.get(parser.getMessageType());\n        try {\n            Constructor<? extends AISMessage> co = c.getConstructor(Sixbit.class);\n            result = co.newInstance(parser.getSixbit());\n        } catch (Exception e) {\n            throw new IllegalStateException(e.getCause());\n        }\n\n        return result;\n    }\n}```.\n    Signatures of Other methods in the focal class are `private AISMessageFactory(){}\npublic static AISMessageFactory getInstance(){}\n\n`.\n    The brief information of dependent class `net.sf.marineapi.ais.parser.AISMessageParser` is\n    ```net.sf.marineapi.ais.parser\nimport java.util.ArrayList;\nimport java.util.List;\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.util.Sixbit;\nimport net.sf.marineapi.ais.util.Violation;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\npublic class AISMessageParser {\nprivate static final int MESSAGE_TYPE = 0;\nprivate static final int REPEAT_INDICATOR = 1;\nprivate static final int MMSI = 2;\nprivate static final int[] FROM = { 0, 6, 8 };\nprivate static final int[] TO = { 6, 8, 38 };\nprivate Sixbit decoder;\nprivate String message = \"\";\nprivate int fillBits = 0;\nprivate int lastFragmentNr = 0;\nprivate List<Violation> fViolations = new ArrayList<>();\npublic AISMessageParser() {\n    }\npublic AISMessageParser(AISSentence... sentences) {\n        int index = 1;\n        for (AISSentence s : sentences) {\n            if (s.isFragmented() && s.getFragmentNumber() != index++) {\n                throw new IllegalArgumentException(\"Incorrect order of AIS sentences\");\n            }\n            this.append(s.getPayload(), s.getFragmentNumber(), s.getFillBits());\n        }\n        this.decoder = new Sixbit(this.message, this.fillBits);\n    }\nprotected AISMessageParser(Sixbit sb) {\n        if (sb.length() <= 0) {\n            throw new IllegalArgumentException(\"Sixbit decoder is empty!\");\n        }\n        this.decoder = sb;\n    }\n\npublic int getNrOfViolations(){}\npublic List<Violation> getViolations(){}\n@Override\n    public int getMessageType(){}\n@Override\n    public int getRepeatIndicator(){}\n@Override\n    public int getMMSI(){}\nSixbit getSixbit(){}\n@Override\n    public int getMessageType() {\n        return getSixbit().getInt(FROM[MESSAGE_TYPE], TO[MESSAGE_TYPE]);\n    }\nSixbit getSixbit() {\n        if (decoder == null && message.isEmpty()) {\n            throw new IllegalStateException(\"Message is empty!\");\n        }\n        return decoder == null ? new Sixbit(message, fillBits) : decoder;\n    }\n}```.\n    The brief information of dependent class `net.sf.marineapi.nmea.sentence.AISSentence...` is\n    ```net.sf.marineapi.nmea.sentence\n\npublic interface AISSentence {\n\nint getNumberOfFragments();\nint getFragmentNumber();\nString getMessageId();\nString getRadioChannel();\nString getPayload();\nint getFillBits();\n}```.\n\n\n## How to work\n\nYou are in the project's repository: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky (JDK 8, Maven offline).\nEvery bash command runs in a new shell starting in that directory. You can read any file of the\nproject (e.g. with cat, sed -n, grep) to find what you need.\n\n1. Read the project's existing tests first. They are in src/test/java; read the ones you need.\n   Your test class will be added to the project's test suite next to them.\n2. Write the JUnit 4 test class `AISMessageFactory_create_0_0_Test` (package `net.sf.marineapi.ais.parser`) to\n   /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/ais/parser/AISMessageFactory_create_0_0_Test.java\n   Do not change any other file of the project.\n   Text in your reply is not saved: write the test file with a bash command (e.g. `cat > /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/ais/parser/AISMessageFactory_create_0_0_Test.java << 'EOF'`).\n3. Compile and run it with:\n   cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky && mvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AISMessageFactory_create_0_0_Test 2>&1 | tail -n 80\n   Run only your own test class.\n4. Fix it until it compiles and its tests pass.\n   If the test changes a static field, a singleton or a field set by reflection, save the original value and restore it in an @After method.\n5. Then finish by running `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` as its own command."
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 0,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"cat src/main/java/net/sf/marineapi/ais/parser/AISMessageFactory.java | sed -n 1,200p | grep -n \\\"put\\\\|instance\\\\|parsers\\\" ; ls src/test/java/net/sf/marineapi/ais/parser/; grep -rn \\\"AIVDM\\\\|!AI\\\" src/test/java/net/sf/marineapi/ais | head -20\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01NzGUqrxqVoWUyHDW4Yw9jj",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": null
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "cat src/main/java/net/sf/marineapi/ais/parser/AISMessageFactory.java | sed -n 1,200p | grep -n \"put\\|instance\\|parsers\" ; ls src/test/java/net/sf/marineapi/ais/parser/; grep -rn \"AIVDM\\|!AI\" src/test/java/net/sf/marineapi/ais | head -20",
+            "tool_call_id": "toolu_01NzGUqrxqVoWUyHDW4Yw9jj"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-5a2605e5-c291-4ea4-8a4f-5bc58c922305",
+          "created": 1795968445,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"cat src/main/java/net/sf/marineapi/ais/parser/AISMessageFactory.java | sed -n 1,200p | grep -n \\\"put\\\\|instance\\\\|parsers\\\" ; ls src/test/java/net/sf/marineapi/ais/parser/; grep -rn \\\"AIVDM\\\\|!AI\\\" src/test/java/net/sf/marineapi/ais | head -20\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01NzGUqrxqVoWUyHDW4Yw9jj",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": null
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 172,
+            "prompt_tokens": 3108,
+            "total_tokens": 3280,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "text_tokens": 172
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 3108,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.015871999999999997,
+        "timestamp": 1795968445.4528728
+      }
+    },
+    {
+      "content": "<returncode>0</returncode>\n<output>\n32: * Factory for creating AIS message parsers.\n38:    private static AISMessageFactory instance;\n39:    private Map<Integer, Class<? extends AISMessage>> parsers;\n45:        parsers = new HashMap<Integer, Class<? extends AISMessage>>(7);\n46:        parsers.put(1, AISMessage01Parser.class);\n47:        parsers.put(2, AISMessage02Parser.class);\n48:        parsers.put(3, AISMessage03Parser.class);\n49:        parsers.put(4, AISMessage04Parser.class);\n50:        parsers.put(5, AISMessage05Parser.class);\n51:        parsers.put(9, AISMessage09Parser.class);\n52:        parsers.put(18, AISMessage18Parser.class);\n53:        parsers.put(19, AISMessage19Parser.class);\n54:        parsers.put(21, AISMessage21Parser.class);\n55:        parsers.put(24, AISMessage24Parser.class);\n67:     * @return AISMessage instance\n73:        if (!parsers.containsKey(parser.getMessageType())) {\n79:        Class<? extends AISMessage> c = parsers.get(parser.getMessageType());\n96:        if(instance == null) {\n97:            instance = new AISMessageFactory();\n99:        return instance;\nAISMessage04Test.java\nAISMessage05Test.java\nAISMessage09ParserTest.java\nAISMessage21ParserTest.java\nAISMessage24ParserTest.java\nAISMessageFactoryTest.java\nAISMessageParserTest.java\nAISPositionReportBParserTest.java\nAISPositionReportParserTest.java\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:21:    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:24:    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\");\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:25:    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,3,B,1@0000000000000,2*55\");\nsrc/test/java/net/sf/marineapi/ais/parser/AISPositionReportParserTest.java:16:    // !AIVDM,1,1,,A,13u?etPv2;0n:dDPwUM1U1Cb069D,0*23\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:20:    private String s1 = \"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:21:    private String s2_1 = \"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:22:    private String s2_2 = \"!AIVDM,2,2,9,B,888888888888880,2*2E\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage09ParserTest.java:16:    // !AIVDO,1,1,,A,95M2oQ@41Tr4L4H@eRvQ;2h20000,0*0D\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage24ParserTest.java:16:    // !AIVDO,1,1,,B,H1c2;qA@PU>0U>060<h5=>0:1Dp,2*7D (part A)\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage24ParserTest.java:17:    // !AIVDO,1,1,,B,H1c2;qDTijklmno31<<C970`43<1,0*28 (part B)\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage05Test.java:16:    // !AIVDM,2,1,0,A,58wt8Ui`g??r21`7S=:22058<v05Htp000000015>8OA;0sk,0*7B\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage05Test.java:17:    // !AIVDM,2,2,0,A,eQ8823mDm3kP00000000000,2*5D\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage21ParserTest.java:16:    // !AIVDO,2,1,5,B,E1c2;q@b44ah4ah0h:2ab@70VRpU<Bgpm4:gP50HH`Th`QF5,0*7B\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage21ParserTest.java:17:    // !AIVDO,2,2,5,B,1CQ1A83PCAH0,0*60\nsrc/test/java/net/sf/marineapi/ais/parser/AISPositionReportBParserTest.java:18:    // !AIVDM,1,1,,A,B6CdCm0t3`tba35f@V9faHi7kP06,0*58\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage04Test.java:16:    // !AIVDM,1,1,,A,400TcdiuiT7VDR>3nIfr6>i00000,0*78\n</output>",
+      "extra": {
+        "raw_output": "32: * Factory for creating AIS message parsers.\n38:    private static AISMessageFactory instance;\n39:    private Map<Integer, Class<? extends AISMessage>> parsers;\n45:        parsers = new HashMap<Integer, Class<? extends AISMessage>>(7);\n46:        parsers.put(1, AISMessage01Parser.class);\n47:        parsers.put(2, AISMessage02Parser.class);\n48:        parsers.put(3, AISMessage03Parser.class);\n49:        parsers.put(4, AISMessage04Parser.class);\n50:        parsers.put(5, AISMessage05Parser.class);\n51:        parsers.put(9, AISMessage09Parser.class);\n52:        parsers.put(18, AISMessage18Parser.class);\n53:        parsers.put(19, AISMessage19Parser.class);\n54:        parsers.put(21, AISMessage21Parser.class);\n55:        parsers.put(24, AISMessage24Parser.class);\n67:     * @return AISMessage instance\n73:        if (!parsers.containsKey(parser.getMessageType())) {\n79:        Class<? extends AISMessage> c = parsers.get(parser.getMessageType());\n96:        if(instance == null) {\n97:            instance = new AISMessageFactory();\n99:        return instance;\nAISMessage04Test.java\nAISMessage05Test.java\nAISMessage09ParserTest.java\nAISMessage21ParserTest.java\nAISMessage24ParserTest.java\nAISMessageFactoryTest.java\nAISMessageParserTest.java\nAISPositionReportBParserTest.java\nAISPositionReportParserTest.java\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:21:    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:24:    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\");\nsrc/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java:25:    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,3,B,1@0000000000000,2*55\");\nsrc/test/java/net/sf/marineapi/ais/parser/AISPositionReportParserTest.java:16:    // !AIVDM,1,1,,A,13u?etPv2;0n:dDPwUM1U1Cb069D,0*23\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:20:    private String s1 = \"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:21:    private String s2_1 = \"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java:22:    private String s2_2 = \"!AIVDM,2,2,9,B,888888888888880,2*2E\";\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage09ParserTest.java:16:    // !AIVDO,1,1,,A,95M2oQ@41Tr4L4H@eRvQ;2h20000,0*0D\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage24ParserTest.java:16:    // !AIVDO,1,1,,B,H1c2;qA@PU>0U>060<h5=>0:1Dp,2*7D (part A)\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage24ParserTest.java:17:    // !AIVDO,1,1,,B,H1c2;qDTijklmno31<<C970`43<1,0*28 (part B)\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage05Test.java:16:    // !AIVDM,2,1,0,A,58wt8Ui`g??r21`7S=:22058<v05Htp000000015>8OA;0sk,0*7B\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage05Test.java:17:    // !AIVDM,2,2,0,A,eQ8823mDm3kP00000000000,2*5D\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage21ParserTest.java:16:    // !AIVDO,2,1,5,B,E1c2;q@b44ah4ah0h:2ab@70VRpU<Bgpm4:gP50HH`Th`QF5,0*7B\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage21ParserTest.java:17:    // !AIVDO,2,2,5,B,1CQ1A83PCAH0,0*60\nsrc/test/java/net/sf/marineapi/ais/parser/AISPositionReportBParserTest.java:18:    // !AIVDM,1,1,,A,B6CdCm0t3`tba35f@V9faHi7kP06,0*58\nsrc/test/java/net/sf/marineapi/ais/parser/AISMessage04Test.java:16:    // !AIVDM,1,1,,A,400TcdiuiT7VDR>3nIfr6>i00000,0*78\n",
+        "returncode": 0,
+        "timestamp": 1795968445.517918,
+        "exception_info": ""
+      },
+      "tool_call_id": "toolu_01NzGUqrxqVoWUyHDW4Yw9jj",
+      "role": "tool"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 1,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"cat src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java; grep -n \\\"public AISMessage01Parser\\\\|public AISPositionReportParser(\\\" -A8 src/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java src/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java\"}",
+            "name": "bash"
+          },
+          "id": "toolu_012huQahuzziwmDGP2ja1XbD",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "reasoning_content": "",
+      "thinking_blocks": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwwoKEAgUGAI4AUIIdGhpbmtpbmcSDJKnVYA5EivfOSxtZBoMivdHYky8ClMu/h1hIjCtMWI+278QDYVx6LmKTZ/jrZsgcTNLpC5snPHuzYNuUmmPV8v1fZF+nkgmUikSof8q4An5l4OYdg2/KjOEndWOo9bf76JBL3KjeimaD91xYYMiKNUWY7xRf4vax5LeKirNvK0gtQiv0OVkv6d7s6zklluy3WSZ1QYS2tfUG2UF2qvLOcLUlYnRjTKQvpdRiWV0enLAnPwblyG7EN9QQimWNNxkoxYFODdP5Iase2PTNm0ixwUP22WVQ5m4kDg8SFal5QOLcF1MekCnwDE/yYjM2q+NUqMTb38o6Gc376Jp4E12tnahLHv2L0TxrobPK9IFJIh1JQcjoqxSXsLMNq2ZijjPXX9BjqmdrG15Gb8SPEj51POdWUc/BRMP+MmK2ben/tU/AmS8UyBgmzI2sIqhodbADKv6bNeyJvqTq6AXGH5ybheXGfMsO8gKOcsNV5ydCJQvn1fZdQtF7GaB9t4z193j8qgKQ7ylNEcgofAJMsdrN8x/tx3c2EOP61l2Mde2zXeKdTkzdRCpzC2rSJfrKdDrWLCZ9lX/kZsw3UsTi5Hbbl4jOtE3z0HgRGWxSXi6c5SUHcpZB3T61LOmqAM3DT2SAMxZtK4Nd7metJ9aEXBr9Uaz5IoiI12GJlEDoARfxmuKWw2CVAKle/7ugv8axQteyZ9RF2VaOdbkRwYNXBc4KlCN2BSxo+Zw/pUHfMwnWIMngnFxI+at+iBqN3Z/1tRevqAETwLutGzCRFzyA/aXAHrnDFScswxk5zlYUN1M7Sp4tfZxeiVpLEaeseRF06QB0gQLODgeskQhRy30mWHG/nJvWf9YuhvA456IhWY+xiq1+IR8L8Tw7Q3Jteb7/wc18NmX46GArPjlKiLhLKxkaI/4QK52zbikLdVyeZKl2150e1JvgVj2iVPpMu/LoEm3YRa9SQlzozXXEqO68KIqKbkchDUg1FqGW1YwaICTt2Ny0Cu0Gcwo5XEomF0DPrB2njXC3nw4TC+ojNco35QcNS/ISa1F4oNTUqjbtPCZmbngNJqC9mxJb3dCbw781NXH/4HMeK1/Ye4Bw3MdlX36O8OGrvZx0bu9I76eWdKOdktFxtCN1vxw27r8sNykfWZ9SxLyPFb412uRYSlUq9a9yYFbgzRuY4ccaZkkATh1GTJkZJcVXfIHoXpESJ5/yGCWvKtrSY8XyHSLQn1HHWTTp6dfRNmIuNK8uZiZeLbQMBoLHr5nlnKB/2xX7kdvJ7bdAlFKl6KM8hVvE8EGDRAuh5QsjZQBFCKNh6ud65mkvA8E5P3UIfpM/NfBxH3HqAELuAWhPMcdwSvPKcx38OP0vcZCx/4T1yvzYjdy6DswoOfg56v+txcPAk5A+dUKaT0YxX8k8p3voC6d4dv0Mkz5y862aOskCbEMMFztrmVuu6dnc3eQs+StztMyKR1lYUh5I3KzKlF+KoUFaRanKo4Z5dlw6TzIC5i6e8RYNcKqi29r+pNEhZThdaZ09mxpI1pjodSBICCJOPZbBLG6dJq27TLaRIXS65DOL86ukxQUnz15eswKF/3cEAjUjx/rEckyAdy+/aJeNgXmRE1ih+nwCPvwZpk7FUzhwZ0JLtmb5FgEchlznwRdiI6G5x3yB9sxNHGP9reSzjV2FqsECSLvzRkRn3b6l64JY1Il7Y9bpHHngRFH3yc8Kl9Os5LOrAhcmV7B++BuaNyQ7XVc57ea7qw9vnpxCWv3lrfofMNSktUYAQ=="
+        }
+      ],
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwwoKEAgUGAI4AUIIdGhpbmtpbmcSDJKnVYA5EivfOSxtZBoMivdHYky8ClMu/h1hIjCtMWI+278QDYVx6LmKTZ/jrZsgcTNLpC5snPHuzYNuUmmPV8v1fZF+nkgmUikSof8q4An5l4OYdg2/KjOEndWOo9bf76JBL3KjeimaD91xYYMiKNUWY7xRf4vax5LeKirNvK0gtQiv0OVkv6d7s6zklluy3WSZ1QYS2tfUG2UF2qvLOcLUlYnRjTKQvpdRiWV0enLAnPwblyG7EN9QQimWNNxkoxYFODdP5Iase2PTNm0ixwUP22WVQ5m4kDg8SFal5QOLcF1MekCnwDE/yYjM2q+NUqMTb38o6Gc376Jp4E12tnahLHv2L0TxrobPK9IFJIh1JQcjoqxSXsLMNq2ZijjPXX9BjqmdrG15Gb8SPEj51POdWUc/BRMP+MmK2ben/tU/AmS8UyBgmzI2sIqhodbADKv6bNeyJvqTq6AXGH5ybheXGfMsO8gKOcsNV5ydCJQvn1fZdQtF7GaB9t4z193j8qgKQ7ylNEcgofAJMsdrN8x/tx3c2EOP61l2Mde2zXeKdTkzdRCpzC2rSJfrKdDrWLCZ9lX/kZsw3UsTi5Hbbl4jOtE3z0HgRGWxSXi6c5SUHcpZB3T61LOmqAM3DT2SAMxZtK4Nd7metJ9aEXBr9Uaz5IoiI12GJlEDoARfxmuKWw2CVAKle/7ugv8axQteyZ9RF2VaOdbkRwYNXBc4KlCN2BSxo+Zw/pUHfMwnWIMngnFxI+at+iBqN3Z/1tRevqAETwLutGzCRFzyA/aXAHrnDFScswxk5zlYUN1M7Sp4tfZxeiVpLEaeseRF06QB0gQLODgeskQhRy30mWHG/nJvWf9YuhvA456IhWY+xiq1+IR8L8Tw7Q3Jteb7/wc18NmX46GArPjlKiLhLKxkaI/4QK52zbikLdVyeZKl2150e1JvgVj2iVPpMu/LoEm3YRa9SQlzozXXEqO68KIqKbkchDUg1FqGW1YwaICTt2Ny0Cu0Gcwo5XEomF0DPrB2njXC3nw4TC+ojNco35QcNS/ISa1F4oNTUqjbtPCZmbngNJqC9mxJb3dCbw781NXH/4HMeK1/Ye4Bw3MdlX36O8OGrvZx0bu9I76eWdKOdktFxtCN1vxw27r8sNykfWZ9SxLyPFb412uRYSlUq9a9yYFbgzRuY4ccaZkkATh1GTJkZJcVXfIHoXpESJ5/yGCWvKtrSY8XyHSLQn1HHWTTp6dfRNmIuNK8uZiZeLbQMBoLHr5nlnKB/2xX7kdvJ7bdAlFKl6KM8hVvE8EGDRAuh5QsjZQBFCKNh6ud65mkvA8E5P3UIfpM/NfBxH3HqAELuAWhPMcdwSvPKcx38OP0vcZCx/4T1yvzYjdy6DswoOfg56v+txcPAk5A+dUKaT0YxX8k8p3voC6d4dv0Mkz5y862aOskCbEMMFztrmVuu6dnc3eQs+StztMyKR1lYUh5I3KzKlF+KoUFaRanKo4Z5dlw6TzIC5i6e8RYNcKqi29r+pNEhZThdaZ09mxpI1pjodSBICCJOPZbBLG6dJq27TLaRIXS65DOL86ukxQUnz15eswKF/3cEAjUjx/rEckyAdy+/aJeNgXmRE1ih+nwCPvwZpk7FUzhwZ0JLtmb5FgEchlznwRdiI6G5x3yB9sxNHGP9reSzjV2FqsECSLvzRkRn3b6l64JY1Il7Y9bpHHngRFH3yc8Kl9Os5LOrAhcmV7B++BuaNyQ7XVc57ea7qw9vnpxCWv3lrfofMNSktUYAQ=="
+          }
+        ]
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "cat src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java; grep -n \"public AISMessage01Parser\\|public AISPositionReportParser(\" -A8 src/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java src/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java",
+            "tool_call_id": "toolu_012huQahuzziwmDGP2ja1XbD"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-e4e8ed85-d74a-4443-9716-cc30f2c01d74",
+          "created": 1795968450,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 1,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"cat src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java; grep -n \\\"public AISMessage01Parser\\\\|public AISPositionReportParser(\\\" -A8 src/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java src/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_012huQahuzziwmDGP2ja1XbD",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "reasoning_content": "",
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSwwoKEAgUGAI4AUIIdGhpbmtpbmcSDJKnVYA5EivfOSxtZBoMivdHYky8ClMu/h1hIjCtMWI+278QDYVx6LmKTZ/jrZsgcTNLpC5snPHuzYNuUmmPV8v1fZF+nkgmUikSof8q4An5l4OYdg2/KjOEndWOo9bf76JBL3KjeimaD91xYYMiKNUWY7xRf4vax5LeKirNvK0gtQiv0OVkv6d7s6zklluy3WSZ1QYS2tfUG2UF2qvLOcLUlYnRjTKQvpdRiWV0enLAnPwblyG7EN9QQimWNNxkoxYFODdP5Iase2PTNm0ixwUP22WVQ5m4kDg8SFal5QOLcF1MekCnwDE/yYjM2q+NUqMTb38o6Gc376Jp4E12tnahLHv2L0TxrobPK9IFJIh1JQcjoqxSXsLMNq2ZijjPXX9BjqmdrG15Gb8SPEj51POdWUc/BRMP+MmK2ben/tU/AmS8UyBgmzI2sIqhodbADKv6bNeyJvqTq6AXGH5ybheXGfMsO8gKOcsNV5ydCJQvn1fZdQtF7GaB9t4z193j8qgKQ7ylNEcgofAJMsdrN8x/tx3c2EOP61l2Mde2zXeKdTkzdRCpzC2rSJfrKdDrWLCZ9lX/kZsw3UsTi5Hbbl4jOtE3z0HgRGWxSXi6c5SUHcpZB3T61LOmqAM3DT2SAMxZtK4Nd7metJ9aEXBr9Uaz5IoiI12GJlEDoARfxmuKWw2CVAKle/7ugv8axQteyZ9RF2VaOdbkRwYNXBc4KlCN2BSxo+Zw/pUHfMwnWIMngnFxI+at+iBqN3Z/1tRevqAETwLutGzCRFzyA/aXAHrnDFScswxk5zlYUN1M7Sp4tfZxeiVpLEaeseRF06QB0gQLODgeskQhRy30mWHG/nJvWf9YuhvA456IhWY+xiq1+IR8L8Tw7Q3Jteb7/wc18NmX46GArPjlKiLhLKxkaI/4QK52zbikLdVyeZKl2150e1JvgVj2iVPpMu/LoEm3YRa9SQlzozXXEqO68KIqKbkchDUg1FqGW1YwaICTt2Ny0Cu0Gcwo5XEomF0DPrB2njXC3nw4TC+ojNco35QcNS/ISa1F4oNTUqjbtPCZmbngNJqC9mxJb3dCbw781NXH/4HMeK1/Ye4Bw3MdlX36O8OGrvZx0bu9I76eWdKOdktFxtCN1vxw27r8sNykfWZ9SxLyPFb412uRYSlUq9a9yYFbgzRuY4ccaZkkATh1GTJkZJcVXfIHoXpESJ5/yGCWvKtrSY8XyHSLQn1HHWTTp6dfRNmIuNK8uZiZeLbQMBoLHr5nlnKB/2xX7kdvJ7bdAlFKl6KM8hVvE8EGDRAuh5QsjZQBFCKNh6ud65mkvA8E5P3UIfpM/NfBxH3HqAELuAWhPMcdwSvPKcx38OP0vcZCx/4T1yvzYjdy6DswoOfg56v+txcPAk5A+dUKaT0YxX8k8p3voC6d4dv0Mkz5y862aOskCbEMMFztrmVuu6dnc3eQs+StztMyKR1lYUh5I3KzKlF+KoUFaRanKo4Z5dlw6TzIC5i6e8RYNcKqi29r+pNEhZThdaZ09mxpI1pjodSBICCJOPZbBLG6dJq27TLaRIXS65DOL86ukxQUnz15eswKF/3cEAjUjx/rEckyAdy+/aJeNgXmRE1ih+nwCPvwZpk7FUzhwZ0JLtmb5FgEchlznwRdiI6G5x3yB9sxNHGP9reSzjV2FqsECSLvzRkRn3b6l64JY1Il7Y9bpHHngRFH3yc8Kl9Os5LOrAhcmV7B++BuaNyQ7XVc57ea7qw9vnpxCWv3lrfofMNSktUYAQ=="
+                  }
+                ],
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSwwoKEAgUGAI4AUIIdGhpbmtpbmcSDJKnVYA5EivfOSxtZBoMivdHYky8ClMu/h1hIjCtMWI+278QDYVx6LmKTZ/jrZsgcTNLpC5snPHuzYNuUmmPV8v1fZF+nkgmUikSof8q4An5l4OYdg2/KjOEndWOo9bf76JBL3KjeimaD91xYYMiKNUWY7xRf4vax5LeKirNvK0gtQiv0OVkv6d7s6zklluy3WSZ1QYS2tfUG2UF2qvLOcLUlYnRjTKQvpdRiWV0enLAnPwblyG7EN9QQimWNNxkoxYFODdP5Iase2PTNm0ixwUP22WVQ5m4kDg8SFal5QOLcF1MekCnwDE/yYjM2q+NUqMTb38o6Gc376Jp4E12tnahLHv2L0TxrobPK9IFJIh1JQcjoqxSXsLMNq2ZijjPXX9BjqmdrG15Gb8SPEj51POdWUc/BRMP+MmK2ben/tU/AmS8UyBgmzI2sIqhodbADKv6bNeyJvqTq6AXGH5ybheXGfMsO8gKOcsNV5ydCJQvn1fZdQtF7GaB9t4z193j8qgKQ7ylNEcgofAJMsdrN8x/tx3c2EOP61l2Mde2zXeKdTkzdRCpzC2rSJfrKdDrWLCZ9lX/kZsw3UsTi5Hbbl4jOtE3z0HgRGWxSXi6c5SUHcpZB3T61LOmqAM3DT2SAMxZtK4Nd7metJ9aEXBr9Uaz5IoiI12GJlEDoARfxmuKWw2CVAKle/7ugv8axQteyZ9RF2VaOdbkRwYNXBc4KlCN2BSxo+Zw/pUHfMwnWIMngnFxI+at+iBqN3Z/1tRevqAETwLutGzCRFzyA/aXAHrnDFScswxk5zlYUN1M7Sp4tfZxeiVpLEaeseRF06QB0gQLODgeskQhRy30mWHG/nJvWf9YuhvA456IhWY+xiq1+IR8L8Tw7Q3Jteb7/wc18NmX46GArPjlKiLhLKxkaI/4QK52zbikLdVyeZKl2150e1JvgVj2iVPpMu/LoEm3YRa9SQlzozXXEqO68KIqKbkchDUg1FqGW1YwaICTt2Ny0Cu0Gcwo5XEomF0DPrB2njXC3nw4TC+ojNco35QcNS/ISa1F4oNTUqjbtPCZmbngNJqC9mxJb3dCbw781NXH/4HMeK1/Ye4Bw3MdlX36O8OGrvZx0bu9I76eWdKOdktFxtCN1vxw27r8sNykfWZ9SxLyPFb412uRYSlUq9a9yYFbgzRuY4ccaZkkATh1GTJkZJcVXfIHoXpESJ5/yGCWvKtrSY8XyHSLQn1HHWTTp6dfRNmIuNK8uZiZeLbQMBoLHr5nlnKB/2xX7kdvJ7bdAlFKl6KM8hVvE8EGDRAuh5QsjZQBFCKNh6ud65mkvA8E5P3UIfpM/NfBxH3HqAELuAWhPMcdwSvPKcx38OP0vcZCx/4T1yvzYjdy6DswoOfg56v+txcPAk5A+dUKaT0YxX8k8p3voC6d4dv0Mkz5y862aOskCbEMMFztrmVuu6dnc3eQs+StztMyKR1lYUh5I3KzKlF+KoUFaRanKo4Z5dlw6TzIC5i6e8RYNcKqi29r+pNEhZThdaZ09mxpI1pjodSBICCJOPZbBLG6dJq27TLaRIXS65DOL86ukxQUnz15eswKF/3cEAjUjx/rEckyAdy+/aJeNgXmRE1ih+nwCPvwZpk7FUzhwZ0JLtmb5FgEchlznwRdiI6G5x3yB9sxNHGP9reSzjV2FqsECSLvzRkRn3b6l64JY1Il7Y9bpHHngRFH3yc8Kl9Os5LOrAhcmV7B++BuaNyQ7XVc57ea7qw9vnpxCWv3lrfofMNSktUYAQ=="
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 440,
+            "prompt_tokens": 5350,
+            "total_tokens": 5790,
+            "completion_tokens_details": {
+              "reasoning_tokens": 257,
+              "text_tokens": 183
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 5350,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.030199999999999998,
+        "timestamp": 1795968450.958674
+      }
+    },
+    {
+      "content": "<returncode>0</returncode>\n<output>\npackage net.sf.marineapi.ais.parser;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\n\nimport org.junit.Test;\nimport static org.junit.Assert.*;\n\n/**\n * Test AISMessageFactory\n */\npublic class AISMessageFactoryTest {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private final AISMessageFactory amf = AISMessageFactory.getInstance();\n\n    private String s1 = \"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\";\n    private String s2_1 = \"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\";\n    private String s2_2 = \"!AIVDM,2,2,9,B,888888888888880,2*2E\";\n\n    private final AISSentence single = (AISSentence) sf.createParser(s1);\n    private final AISSentence split1 = (AISSentence) sf.createParser(s2_1);\n    private final AISSentence split2 = (AISSentence) sf.createParser(s2_2);\n\n    @Test\n    public void testCreate() {\n        AISMessage msg = amf.create(single);\n        assertTrue(msg instanceof AISMessage01);\n        assertEquals(1, msg.getMessageType());\n    }\n\n    @Test\n    public void testCreateWithTwo() {\n        AISMessage msg = amf.create(split1, split2);\n        assertTrue(msg instanceof AISMessage05);\n        assertEquals(5, msg.getMessageType());\n    }\n\n    @Test\n    public void testCreateWithIncorrectOrder() {\n        try {\n            amf.create(split2, split1);\n            fail(\"AISMessageFactory didn't throw on incorrect order\");\n        } catch (IllegalArgumentException iae) {\n            assertEquals(\"Incorrect order of AIS sentences\", iae.getMessage());\n        } catch (Exception e) {\n            fail(\"Unexpected exception thrown from AISMessageFactory\");\n        }\n    }\n\n}\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java:61:\tpublic AISMessage01Parser(Sixbit content) {\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-62-\t\tsuper(content);\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-63-\t}\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-64-}\n--\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java:98:\tpublic AISPositionReportParser(Sixbit content) {\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-99-\t\tsuper(content);\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-100-\t\tif (content.length() != 168)\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-101-\t\t\tthrow new IllegalArgumentException(\"Wrong message length\");\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-102-\t\t\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-103-\t    fNavigationalStatus = content.getInt(FROM[NAVIGATIONALSTATUS], TO[NAVIGATIONALSTATUS]);\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-104-\t    if (!NavigationalStatus.isCorrect(fNavigationalStatus))\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-105-\t    \taddViolation(new AISRuleViolation(\"NavigationalStatus\", fNavigationalStatus, NavigationalStatus.RANGE));\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-106-\t    fRateOfTurn = content.getAs8BitInt(FROM[RATEOFTURN], TO[RATEOFTURN]);\n</output>",
+      "extra": {
+        "raw_output": "package net.sf.marineapi.ais.parser;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\n\nimport org.junit.Test;\nimport static org.junit.Assert.*;\n\n/**\n * Test AISMessageFactory\n */\npublic class AISMessageFactoryTest {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private final AISMessageFactory amf = AISMessageFactory.getInstance();\n\n    private String s1 = \"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\";\n    private String s2_1 = \"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\";\n    private String s2_2 = \"!AIVDM,2,2,9,B,888888888888880,2*2E\";\n\n    private final AISSentence single = (AISSentence) sf.createParser(s1);\n    private final AISSentence split1 = (AISSentence) sf.createParser(s2_1);\n    private final AISSentence split2 = (AISSentence) sf.createParser(s2_2);\n\n    @Test\n    public void testCreate() {\n        AISMessage msg = amf.create(single);\n        assertTrue(msg instanceof AISMessage01);\n        assertEquals(1, msg.getMessageType());\n    }\n\n    @Test\n    public void testCreateWithTwo() {\n        AISMessage msg = amf.create(split1, split2);\n        assertTrue(msg instanceof AISMessage05);\n        assertEquals(5, msg.getMessageType());\n    }\n\n    @Test\n    public void testCreateWithIncorrectOrder() {\n        try {\n            amf.create(split2, split1);\n            fail(\"AISMessageFactory didn't throw on incorrect order\");\n        } catch (IllegalArgumentException iae) {\n            assertEquals(\"Incorrect order of AIS sentences\", iae.getMessage());\n        } catch (Exception e) {\n            fail(\"Unexpected exception thrown from AISMessageFactory\");\n        }\n    }\n\n}\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java:61:\tpublic AISMessage01Parser(Sixbit content) {\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-62-\t\tsuper(content);\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-63-\t}\nsrc/main/java/net/sf/marineapi/ais/parser/AISMessage01Parser.java-64-}\n--\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java:98:\tpublic AISPositionReportParser(Sixbit content) {\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-99-\t\tsuper(content);\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-100-\t\tif (content.length() != 168)\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-101-\t\t\tthrow new IllegalArgumentException(\"Wrong message length\");\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-102-\t\t\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-103-\t    fNavigationalStatus = content.getInt(FROM[NAVIGATIONALSTATUS], TO[NAVIGATIONALSTATUS]);\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-104-\t    if (!NavigationalStatus.isCorrect(fNavigationalStatus))\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-105-\t    \taddViolation(new AISRuleViolation(\"NavigationalStatus\", fNavigationalStatus, NavigationalStatus.RANGE));\nsrc/main/java/net/sf/marineapi/ais/parser/AISPositionReportParser.java-106-\t    fRateOfTurn = content.getAs8BitInt(FROM[RATEOFTURN], TO[RATEOFTURN]);\n",
+        "returncode": 0,
+        "timestamp": 1795968450.9777644,
+        "exception_info": ""
+      },
+      "tool_call_id": "toolu_012huQahuzziwmDGP2ja1XbD",
+      "role": "tool"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 1,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"cat > src/test/java/net/sf/marineapi/ais/parser/AISMessageFactory_create_0_0_Test.java << 'EOF'\\npackage net.sf.marineapi.ais.parser;\\n\\nimport static org.junit.Assert.*;\\n\\nimport java.lang.reflect.Constructor;\\nimport java.lang.reflect.InvocationHandler;\\nimport java.lang.reflect.Method;\\nimport java.lang.reflect.Proxy;\\n\\nimport net.sf.marineapi.ais.message.AISMessage;\\nimport net.sf.marineapi.ais.message.AISMessage01;\\nimport net.sf.marineapi.ais.message.AISMessage05;\\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\\nimport net.sf.marineapi.nmea.sentence.AISSentence;\\n\\nimport org.junit.Before;\\nimport org.junit.Test;\\n\\npublic class AISMessageFactory_create_0_0_Test {\\n\\n    private final SentenceFactory sf = SentenceFactory.getInstance();\\n    private AISMessageFactory amf;\\n\\n    @Before\\n    public void setUp() throws Exception {\\n        Constructor<AISMessageFactory> c = AISMessageFactory.class.getDeclaredConstructor();\\n        c.setAccessible(true);\\n        amf = c.newInstance();\\n    }\\n\\n    private static AISSentence stub(final String payload, final int fillBits) {\\n        InvocationHandler h = new InvocationHandler() {\\n            public Object invoke(Object proxy, Method m, Object[] args) {\\n                String n = m.getName();\\n                if (n.equals(\\\"getPayload\\\")) return payload;\\n                if (n.equals(\\\"getFillBits\\\")) return fillBits;\\n                if (n.equals(\\\"isFragmented\\\")) return false;\\n                if (n.equals(\\\"isFirstFragment\\\") || n.equals(\\\"isLastFragment\\\")) return true;\\n                if (n.equals(\\\"getFragmentNumber\\\") || n.equals(\\\"getNumberOfFragments\\\")) return 1;\\n                if (n.equals(\\\"hashCode\\\")) return System.identityHashCode(proxy);\\n                if (n.equals(\\\"equals\\\")) return proxy == args[0];\\n                if (n.equals(\\\"toString\\\")) return \\\"stub\\\";\\n                Class<?> r = m.getReturnType();\\n                if (r == boolean.class) return false;\\n                if (r == int.class) return 0;\\n                if (r == char.class) return 'A';\\n                return null;\\n            }\\n        };\\n        return (AISSentence) Proxy.newProxyInstance(AISSentence.class.getClassLoader(),\\n                new Class<?>[] { AISSentence.class }, h);\\n    }\\n\\n    @Test\\n    public void testCreateSingle() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n        AISMessage msg = amf.create(s);\\n        assertTrue(msg instanceof AISMessage01);\\n        assertEquals(1, msg.getMessageType());\\n    }\\n\\n    @Test\\n    public void testCreateTwo() {\\n        AISSentence s1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\\\");\\n        AISSentence s2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,9,B,888888888888880,2*2E\\\");\\n        AISMessage msg = amf.create(s1, s2);\\n        assertTrue(msg instanceof AISMessage05);\\n        assertEquals(5, msg.getMessageType());\\n    }\\n\\n    @Test\\n    public void testIncorrectOrder() {\\n        AISSentence s1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\\\");\\n        AISSentence s2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,9,B,888888888888880,2*2E\\\");\\n        try {\\n            amf.create(s2, s1);\\n            fail();\\n        } catch (IllegalArgumentException e) {\\n            assertEquals(\\\"Incorrect order of AIS sentences\\\", e.getMessage());\\n        }\\n    }\\n\\n    @Test\\n    public void testNoParser() {\\n        try {\\n            amf.create(stub(\\\"6000000000000000\\\", 0));\\n            fail();\\n        } catch (IllegalArgumentException e) {\\n            assertEquals(\\\"no parser for message type 6\\\", e.getMessage());\\n        }\\n    }\\n\\n    @Test\\n    public void testConstructorFails() {\\n        try {\\n            amf.create(stub(\\\"1000\\\", 0));\\n            fail();\\n        } catch (IllegalStateException e) {\\n            assertTrue(e.getCause() instanceof IllegalArgumentException);\\n        }\\n    }\\n\\n    @Test\\n    public void testSingletonCreate() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n        AISMessage msg = AISMessageFactory.getInstance().create(s);\\n        assertEquals(1, msg.getMessageType());\\n    }\\n}\\nEOF\\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AISMessageFactory_create_0_0_Test 2>&1 | tail -n 30\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01MQHaACCxi4yV7U9ZsbQePq",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "reasoning_content": "",
+      "thinking_blocks": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDP1sSABfCt/T15azvhoM3K/z8cvh1YX95A1CIjAeZHTU11YDOg+7Zk8WXzTcyIBjoxWe7w59pUFW3THL3LX3Xk0oooj4o3FcNrCRPOcq3Qb2Krt1oJbUQvHiFxkNy0CP8nZaisdHPIgCPWS1PSpDXR91IA/2FtkYTcpEl/nY65O34WiN5ZaUl/zIzSEtOmQrC36k+PrmexjjIX8zzhyqVNI0a4nDLtUzDJ/Nf3kikDG2vAPHPYBCBYKKM9lZn54/em1+iXIeB98XXM8Ev4tvcW8iJ5HTJUlVyl/cOiQ5txXmE/78njJwFuZVEzMVeMjDDSAu3d5PeyAtdZMDJxghqy/xujUTD8aaFn1F3CGR+E7iSYu70aZFupOM32Kb8didJMkptpeEwTUhkXzSJLV47DB3jOXqMiNmijwSZqiKHslOMpfiEFL/crQARg7puzNm92zyuEQwLY354qD0gytTlFIsDbpLUFUP9w87MfxtYZFCBkFZQI9vXFWp4Q+6xpitfdLYgiSYNQtFyPu3N/DI0iQZDqIShRIS+a9Jf4kW+g+prtt9PmV7s5jbfy2Dkv5OPlzlVj6wk2iQs6Gzh94PC8QENOxG6iA9IBuBjwIDoO/RnJ9gOievpcd0rBh8M2N7Is8vsgXbFxS1SHIrUWw2m4La/W6XK8gwH6sYm52r87Anqrltu996Z16NohNb49qyZEkHiyzSmipOMrt32Ug1lezjQ3mefauC0UMg9LSiwKOM2q9kce86zGjatRy2wfuODd7r6gLmBGm3c5f4T0jFIbMrpYdjnEqUwEnqN7EDTtsGwk9wmYB5yue0tt5mcrYikS0k5BzkR1KFdNbF2UmQ7Zk2i9dQlchMZgYEtHD9g0fKqne78nAUOcF65VX3tTSWWBrx/7qM/a1IUKb9iIbFd1Td8VfnD8GSNgV+cXMhymFTeNhjAhQIe4UXf37wzc8C0q4Vl/IgC0JSLVPwWhkWW2cJf6fS6pJViJjRJUDXQGvyalQMBA4XWJ0oRyMHytrS/THrQqFXFlTV2g0fRATvUD14PNMGNyKeNaa8jSU/3SmsyJeGbG/xC7UHE0EwcFkhOTgtrkoQ8ixdf3Q/5GJ7aNkF5WqIPVEj3v1fwoecHFx5cZUOGm8wiVCp15DAG2W3FTFV/H0OPzj/o33Sbc4Frkcmwr3sUC5LYWHEBeXWIOGuJE0BkeFYxdGIQZ79ItsNbTK2WR/0aXU4rlN98u6jzzCasFOzwXjAZ5eO/2wYAQ=="
+        }
+      ],
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDP1sSABfCt/T15azvhoM3K/z8cvh1YX95A1CIjAeZHTU11YDOg+7Zk8WXzTcyIBjoxWe7w59pUFW3THL3LX3Xk0oooj4o3FcNrCRPOcq3Qb2Krt1oJbUQvHiFxkNy0CP8nZaisdHPIgCPWS1PSpDXR91IA/2FtkYTcpEl/nY65O34WiN5ZaUl/zIzSEtOmQrC36k+PrmexjjIX8zzhyqVNI0a4nDLtUzDJ/Nf3kikDG2vAPHPYBCBYKKM9lZn54/em1+iXIeB98XXM8Ev4tvcW8iJ5HTJUlVyl/cOiQ5txXmE/78njJwFuZVEzMVeMjDDSAu3d5PeyAtdZMDJxghqy/xujUTD8aaFn1F3CGR+E7iSYu70aZFupOM32Kb8didJMkptpeEwTUhkXzSJLV47DB3jOXqMiNmijwSZqiKHslOMpfiEFL/crQARg7puzNm92zyuEQwLY354qD0gytTlFIsDbpLUFUP9w87MfxtYZFCBkFZQI9vXFWp4Q+6xpitfdLYgiSYNQtFyPu3N/DI0iQZDqIShRIS+a9Jf4kW+g+prtt9PmV7s5jbfy2Dkv5OPlzlVj6wk2iQs6Gzh94PC8QENOxG6iA9IBuBjwIDoO/RnJ9gOievpcd0rBh8M2N7Is8vsgXbFxS1SHIrUWw2m4La/W6XK8gwH6sYm52r87Anqrltu996Z16NohNb49qyZEkHiyzSmipOMrt32Ug1lezjQ3mefauC0UMg9LSiwKOM2q9kce86zGjatRy2wfuODd7r6gLmBGm3c5f4T0jFIbMrpYdjnEqUwEnqN7EDTtsGwk9wmYB5yue0tt5mcrYikS0k5BzkR1KFdNbF2UmQ7Zk2i9dQlchMZgYEtHD9g0fKqne78nAUOcF65VX3tTSWWBrx/7qM/a1IUKb9iIbFd1Td8VfnD8GSNgV+cXMhymFTeNhjAhQIe4UXf37wzc8C0q4Vl/IgC0JSLVPwWhkWW2cJf6fS6pJViJjRJUDXQGvyalQMBA4XWJ0oRyMHytrS/THrQqFXFlTV2g0fRATvUD14PNMGNyKeNaa8jSU/3SmsyJeGbG/xC7UHE0EwcFkhOTgtrkoQ8ixdf3Q/5GJ7aNkF5WqIPVEj3v1fwoecHFx5cZUOGm8wiVCp15DAG2W3FTFV/H0OPzj/o33Sbc4Frkcmwr3sUC5LYWHEBeXWIOGuJE0BkeFYxdGIQZ79ItsNbTK2WR/0aXU4rlN98u6jzzCasFOzwXjAZ5eO/2wYAQ=="
+          }
+        ]
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "cat > src/test/java/net/sf/marineapi/ais/parser/AISMessageFactory_create_0_0_Test.java << 'EOF'\npackage net.sf.marineapi.ais.parser;\n\nimport static org.junit.Assert.*;\n\nimport java.lang.reflect.Constructor;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Method;\nimport java.lang.reflect.Proxy;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\n\nimport org.junit.Before;\nimport org.junit.Test;\n\npublic class AISMessageFactory_create_0_0_Test {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private AISMessageFactory amf;\n\n    @Before\n    public void setUp() throws Exception {\n        Constructor<AISMessageFactory> c = AISMessageFactory.class.getDeclaredConstructor();\n        c.setAccessible(true);\n        amf = c.newInstance();\n    }\n\n    private static AISSentence stub(final String payload, final int fillBits) {\n        InvocationHandler h = new InvocationHandler() {\n            public Object invoke(Object proxy, Method m, Object[] args) {\n                String n = m.getName();\n                if (n.equals(\"getPayload\")) return payload;\n                if (n.equals(\"getFillBits\")) return fillBits;\n                if (n.equals(\"isFragmented\")) return false;\n                if (n.equals(\"isFirstFragment\") || n.equals(\"isLastFragment\")) return true;\n                if (n.equals(\"getFragmentNumber\") || n.equals(\"getNumberOfFragments\")) return 1;\n                if (n.equals(\"hashCode\")) return System.identityHashCode(proxy);\n                if (n.equals(\"equals\")) return proxy == args[0];\n                if (n.equals(\"toString\")) return \"stub\";\n                Class<?> r = m.getReturnType();\n                if (r == boolean.class) return false;\n                if (r == int.class) return 0;\n                if (r == char.class) return 'A';\n                return null;\n            }\n        };\n        return (AISSentence) Proxy.newProxyInstance(AISSentence.class.getClassLoader(),\n                new Class<?>[] { AISSentence.class }, h);\n    }\n\n    @Test\n    public void testCreateSingle() {\n        AISSentence s = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\n        AISMessage msg = amf.create(s);\n        assertTrue(msg instanceof AISMessage01);\n        assertEquals(1, msg.getMessageType());\n    }\n\n    @Test\n    public void testCreateTwo() {\n        AISSentence s1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\");\n        AISSentence s2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,9,B,888888888888880,2*2E\");\n        AISMessage msg = amf.create(s1, s2);\n        assertTrue(msg instanceof AISMessage05);\n        assertEquals(5, msg.getMessageType());\n    }\n\n    @Test\n    public void testIncorrectOrder() {\n        AISSentence s1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\");\n        AISSentence s2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,9,B,888888888888880,2*2E\");\n        try {\n            amf.create(s2, s1);\n            fail();\n        } catch (IllegalArgumentException e) {\n            assertEquals(\"Incorrect order of AIS sentences\", e.getMessage());\n        }\n    }\n\n    @Test\n    public void testNoParser() {\n        try {\n            amf.create(stub(\"6000000000000000\", 0));\n            fail();\n        } catch (IllegalArgumentException e) {\n            assertEquals(\"no parser for message type 6\", e.getMessage());\n        }\n    }\n\n    @Test\n    public void testConstructorFails() {\n        try {\n            amf.create(stub(\"1000\", 0));\n            fail();\n        } catch (IllegalStateException e) {\n            assertTrue(e.getCause() instanceof IllegalArgumentException);\n        }\n    }\n\n    @Test\n    public void testSingletonCreate() {\n        AISSentence s = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\n        AISMessage msg = AISMessageFactory.getInstance().create(s);\n        assertEquals(1, msg.getMessageType());\n    }\n}\nEOF\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AISMessageFactory_create_0_0_Test 2>&1 | tail -n 30",
+            "tool_call_id": "toolu_01MQHaACCxi4yV7U9ZsbQePq"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-280c6f7b-6110-4d66-93a0-5e0bfecb75bd",
+          "created": 1795968466,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 1,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"cat > src/test/java/net/sf/marineapi/ais/parser/AISMessageFactory_create_0_0_Test.java << 'EOF'\\npackage net.sf.marineapi.ais.parser;\\n\\nimport static org.junit.Assert.*;\\n\\nimport java.lang.reflect.Constructor;\\nimport java.lang.reflect.InvocationHandler;\\nimport java.lang.reflect.Method;\\nimport java.lang.reflect.Proxy;\\n\\nimport net.sf.marineapi.ais.message.AISMessage;\\nimport net.sf.marineapi.ais.message.AISMessage01;\\nimport net.sf.marineapi.ais.message.AISMessage05;\\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\\nimport net.sf.marineapi.nmea.sentence.AISSentence;\\n\\nimport org.junit.Before;\\nimport org.junit.Test;\\n\\npublic class AISMessageFactory_create_0_0_Test {\\n\\n    private final SentenceFactory sf = SentenceFactory.getInstance();\\n    private AISMessageFactory amf;\\n\\n    @Before\\n    public void setUp() throws Exception {\\n        Constructor<AISMessageFactory> c = AISMessageFactory.class.getDeclaredConstructor();\\n        c.setAccessible(true);\\n        amf = c.newInstance();\\n    }\\n\\n    private static AISSentence stub(final String payload, final int fillBits) {\\n        InvocationHandler h = new InvocationHandler() {\\n            public Object invoke(Object proxy, Method m, Object[] args) {\\n                String n = m.getName();\\n                if (n.equals(\\\"getPayload\\\")) return payload;\\n                if (n.equals(\\\"getFillBits\\\")) return fillBits;\\n                if (n.equals(\\\"isFragmented\\\")) return false;\\n                if (n.equals(\\\"isFirstFragment\\\") || n.equals(\\\"isLastFragment\\\")) return true;\\n                if (n.equals(\\\"getFragmentNumber\\\") || n.equals(\\\"getNumberOfFragments\\\")) return 1;\\n                if (n.equals(\\\"hashCode\\\")) return System.identityHashCode(proxy);\\n                if (n.equals(\\\"equals\\\")) return proxy == args[0];\\n                if (n.equals(\\\"toString\\\")) return \\\"stub\\\";\\n                Class<?> r = m.getReturnType();\\n                if (r == boolean.class) return false;\\n                if (r == int.class) return 0;\\n                if (r == char.class) return 'A';\\n                return null;\\n            }\\n        };\\n        return (AISSentence) Proxy.newProxyInstance(AISSentence.class.getClassLoader(),\\n                new Class<?>[] { AISSentence.class }, h);\\n    }\\n\\n    @Test\\n    public void testCreateSingle() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n        AISMessage msg = amf.create(s);\\n        assertTrue(msg instanceof AISMessage01);\\n        assertEquals(1, msg.getMessageType());\\n    }\\n\\n    @Test\\n    public void testCreateTwo() {\\n        AISSentence s1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\\\");\\n        AISSentence s2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,9,B,888888888888880,2*2E\\\");\\n        AISMessage msg = amf.create(s1, s2);\\n        assertTrue(msg instanceof AISMessage05);\\n        assertEquals(5, msg.getMessageType());\\n    }\\n\\n    @Test\\n    public void testIncorrectOrder() {\\n        AISSentence s1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,9,B,53nFBv01SJ<thHp6220H4heHTf2222222222221?50:454o<`9QSlUDp,0*09\\\");\\n        AISSentence s2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,9,B,888888888888880,2*2E\\\");\\n        try {\\n            amf.create(s2, s1);\\n            fail();\\n        } catch (IllegalArgumentException e) {\\n            assertEquals(\\\"Incorrect order of AIS sentences\\\", e.getMessage());\\n        }\\n    }\\n\\n    @Test\\n    public void testNoParser() {\\n        try {\\n            amf.create(stub(\\\"6000000000000000\\\", 0));\\n            fail();\\n        } catch (IllegalArgumentException e) {\\n            assertEquals(\\\"no parser for message type 6\\\", e.getMessage());\\n        }\\n    }\\n\\n    @Test\\n    public void testConstructorFails() {\\n        try {\\n            amf.create(stub(\\\"1000\\\", 0));\\n            fail();\\n        } catch (IllegalStateException e) {\\n            assertTrue(e.getCause() instanceof IllegalArgumentException);\\n        }\\n    }\\n\\n    @Test\\n    public void testSingletonCreate() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n        AISMessage msg = AISMessageFactory.getInstance().create(s);\\n        assertEquals(1, msg.getMessageType());\\n    }\\n}\\nEOF\\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AISMessageFactory_create_0_0_Test 2>&1 | tail -n 30\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01MQHaACCxi4yV7U9ZsbQePq",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "reasoning_content": "",
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDP1sSABfCt/T15azvhoM3K/z8cvh1YX95A1CIjAeZHTU11YDOg+7Zk8WXzTcyIBjoxWe7w59pUFW3THL3LX3Xk0oooj4o3FcNrCRPOcq3Qb2Krt1oJbUQvHiFxkNy0CP8nZaisdHPIgCPWS1PSpDXR91IA/2FtkYTcpEl/nY65O34WiN5ZaUl/zIzSEtOmQrC36k+PrmexjjIX8zzhyqVNI0a4nDLtUzDJ/Nf3kikDG2vAPHPYBCBYKKM9lZn54/em1+iXIeB98XXM8Ev4tvcW8iJ5HTJUlVyl/cOiQ5txXmE/78njJwFuZVEzMVeMjDDSAu3d5PeyAtdZMDJxghqy/xujUTD8aaFn1F3CGR+E7iSYu70aZFupOM32Kb8didJMkptpeEwTUhkXzSJLV47DB3jOXqMiNmijwSZqiKHslOMpfiEFL/crQARg7puzNm92zyuEQwLY354qD0gytTlFIsDbpLUFUP9w87MfxtYZFCBkFZQI9vXFWp4Q+6xpitfdLYgiSYNQtFyPu3N/DI0iQZDqIShRIS+a9Jf4kW+g+prtt9PmV7s5jbfy2Dkv5OPlzlVj6wk2iQs6Gzh94PC8QENOxG6iA9IBuBjwIDoO/RnJ9gOievpcd0rBh8M2N7Is8vsgXbFxS1SHIrUWw2m4La/W6XK8gwH6sYm52r87Anqrltu996Z16NohNb49qyZEkHiyzSmipOMrt32Ug1lezjQ3mefauC0UMg9LSiwKOM2q9kce86zGjatRy2wfuODd7r6gLmBGm3c5f4T0jFIbMrpYdjnEqUwEnqN7EDTtsGwk9wmYB5yue0tt5mcrYikS0k5BzkR1KFdNbF2UmQ7Zk2i9dQlchMZgYEtHD9g0fKqne78nAUOcF65VX3tTSWWBrx/7qM/a1IUKb9iIbFd1Td8VfnD8GSNgV+cXMhymFTeNhjAhQIe4UXf37wzc8C0q4Vl/IgC0JSLVPwWhkWW2cJf6fS6pJViJjRJUDXQGvyalQMBA4XWJ0oRyMHytrS/THrQqFXFlTV2g0fRATvUD14PNMGNyKeNaa8jSU/3SmsyJeGbG/xC7UHE0EwcFkhOTgtrkoQ8ixdf3Q/5GJ7aNkF5WqIPVEj3v1fwoecHFx5cZUOGm8wiVCp15DAG2W3FTFV/H0OPzj/o33Sbc4Frkcmwr3sUC5LYWHEBeXWIOGuJE0BkeFYxdGIQZ79ItsNbTK2WR/0aXU4rlN98u6jzzCasFOzwXjAZ5eO/2wYAQ=="
+                  }
+                ],
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDP1sSABfCt/T15azvhoM3K/z8cvh1YX95A1CIjAeZHTU11YDOg+7Zk8WXzTcyIBjoxWe7w59pUFW3THL3LX3Xk0oooj4o3FcNrCRPOcq3Qb2Krt1oJbUQvHiFxkNy0CP8nZaisdHPIgCPWS1PSpDXR91IA/2FtkYTcpEl/nY65O34WiN5ZaUl/zIzSEtOmQrC36k+PrmexjjIX8zzhyqVNI0a4nDLtUzDJ/Nf3kikDG2vAPHPYBCBYKKM9lZn54/em1+iXIeB98XXM8Ev4tvcW8iJ5HTJUlVyl/cOiQ5txXmE/78njJwFuZVEzMVeMjDDSAu3d5PeyAtdZMDJxghqy/xujUTD8aaFn1F3CGR+E7iSYu70aZFupOM32Kb8didJMkptpeEwTUhkXzSJLV47DB3jOXqMiNmijwSZqiKHslOMpfiEFL/crQARg7puzNm92zyuEQwLY354qD0gytTlFIsDbpLUFUP9w87MfxtYZFCBkFZQI9vXFWp4Q+6xpitfdLYgiSYNQtFyPu3N/DI0iQZDqIShRIS+a9Jf4kW+g+prtt9PmV7s5jbfy2Dkv5OPlzlVj6wk2iQs6Gzh94PC8QENOxG6iA9IBuBjwIDoO/RnJ9gOievpcd0rBh8M2N7Is8vsgXbFxS1SHIrUWw2m4La/W6XK8gwH6sYm52r87Anqrltu996Z16NohNb49qyZEkHiyzSmipOMrt32Ug1lezjQ3mefauC0UMg9LSiwKOM2q9kce86zGjatRy2wfuODd7r6gLmBGm3c5f4T0jFIbMrpYdjnEqUwEnqN7EDTtsGwk9wmYB5yue0tt5mcrYikS0k5BzkR1KFdNbF2UmQ7Zk2i9dQlchMZgYEtHD9g0fKqne78nAUOcF65VX3tTSWWBrx/7qM/a1IUKb9iIbFd1Td8VfnD8GSNgV+cXMhymFTeNhjAhQIe4UXf37wzc8C0q4Vl/IgC0JSLVPwWhkWW2cJf6fS6pJViJjRJUDXQGvyalQMBA4XWJ0oRyMHytrS/THrQqFXFlTV2g0fRATvUD14PNMGNyKeNaa8jSU/3SmsyJeGbG/xC7UHE0EwcFkhOTgtrkoQ8ixdf3Q/5GJ7aNkF5WqIPVEj3v1fwoecHFx5cZUOGm8wiVCp15DAG2W3FTFV/H0OPzj/o33Sbc4Frkcmwr3sUC5LYWHEBeXWIOGuJE0BkeFYxdGIQZ79ItsNbTK2WR/0aXU4rlN98u6jzzCasFOzwXjAZ5eO/2wYAQ=="
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 2138,
+            "prompt_tokens": 7396,
+            "total_tokens": 9534,
+            "completion_tokens_details": {
+              "reasoning_tokens": 104,
+              "text_tokens": 2034
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 7396,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.07234399999999999,
+        "timestamp": 1795968466.8927515
+      }
+    },
+    {
+      "content": "<returncode>0</returncode>\n<output>\n[INFO] Compiling 226 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/target/classes\n[INFO] \n[INFO] --- resources:3.5.0:testResources (default-testResources) @ marineapi ---\n[INFO] Copying 10 resources from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ marineapi ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 79 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/target/test-classes\n[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java uses or overrides a deprecated API.\n[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java: Recompile with -Xlint:deprecation for details.\n[INFO] \n[INFO] --- surefire:3.6.1:test (default-test) @ marineapi ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running net.sf.marineapi.ais.parser.AISMessageFactory_create_0_0_Test\n[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in net.sf.marineapi.ais.parser.AISMessageFactory_create_0_0_Test\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  8.724 s\n[INFO] Finished at: 2026-11-29T16:07:57Z\n[INFO] ------------------------------------------------------------------------\n</output>",
+      "extra": {
+        "raw_output": "[INFO] Compiling 226 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/target/classes\n[INFO] \n[INFO] --- resources:3.5.0:testResources (default-testResources) @ marineapi ---\n[INFO] Copying 10 resources from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ marineapi ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 79 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/target/test-classes\n[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java uses or overrides a deprecated API.\n[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FC_row_022/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/nmea/parser/MHUTest.java: Recompile with -Xlint:deprecation for details.\n[INFO] \n[INFO] --- surefire:3.6.1:test (default-test) @ marineapi ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running net.sf.marineapi.ais.parser.AISMessageFactory_create_0_0_Test\n[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in net.sf.marineapi.ais.parser.AISMessageFactory_create_0_0_Test\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  8.724 s\n[INFO] Finished at: 2026-11-29T16:07:57Z\n[INFO] ------------------------------------------------------------------------\n",
+        "returncode": 0,
+        "timestamp": 1795968477.7686138,
+        "exception_info": ""
+      },
+      "tool_call_id": "toolu_01MQHaACCxi4yV7U9ZsbQePq",
+      "role": "tool"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 0,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01M3XyvRtkVn4b6pp5vuGdb2",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": null
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+            "tool_call_id": "toolu_01M3XyvRtkVn4b6pp5vuGdb2"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-d9843a80-a786-4052-be55-332d59cab772",
+          "created": 1795968479,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01M3XyvRtkVn4b6pp5vuGdb2",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": null
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 10583,
+            "total_tokens": 10662,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "text_tokens": 79
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 10583,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.04391199999999999,
+        "timestamp": 1795968479.8950508
+      }
+    },
+    {
+      "role": "exit",
+      "content": "",
+      "extra": {
+        "exit_status": "Submitted",
+        "submission": ""
+      }
+    }
+  ],
+  "trajectory_format": "mini-swe-agent-1.1"
+}

@@ -1,0 +1,19 @@
+# Which of the 53 main-study rows to run (row numbers of manifest53.csv), one per line; text after # is
+# ignored. Rule: the focal methods where the Opus agent's test (condition A, agent_main_package) was a
+# polluter, victim or state-setter, or writes static or singleton state. One row per focal method: where
+# two rows share a focal method, the first is listed. New rows may be added at the end later.
+#
+# Writes static or singleton state (read from the tests):
+13   # blade StaticOptions#addStatic: changes the static DEFAULT_STATICS set (restored in @After)
+40   # elastic-job JobRegistry#getCurrentShardingTotalCount: writes the JobRegistry singleton (removed in @After)
+41   # wikidata DirectoryManagerFactory#createDirectoryManager: sets the static manager class (reset in @After); row 63 is the same focal method
+43   # dubbo aa9f16e ChangeTelnetHandler#telnet: @After calls ProtocolUtils.closeAll(), which shuts down the global protocols
+52   # elastic-job FailoverService#getLocalFailoverItems: registers a job in the JobRegistry singleton (shut down in @After)
+55   # dubbo 628ad77 PortTelnetHandler#telnet: clears DubboProtocol's serverMap by reflection (restored in @After); row 59 is the same focal method
+76   # elastic-job GsonFactory#registerTypeAdapter: registers type adapters in the static GsonFactory, not undone
+# Victims (from the checks of the Opus run: "2 marine-api victims"; these are the only marine-api rows of the 53):
+45   # marine-api AISMessageFactory#create
+47   # marine-api AbstractAISMessageListener#sentenceRead
+# Not included: hadoop row 137 (MetricsSystemImpl#publishMetricsNow, shuts down DefaultMetricsSystem), because
+# iDFlakies was not run on hadoop in the main study (too slow). The wildfly victim is added once we know its row.
+67   # wildfly victim ServiceBasedNamingStore#lookup (testLookupBinding), from out_checks_A (row_067)

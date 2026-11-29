@@ -1,0 +1,408 @@
+{
+  "info": {
+    "model_stats": {
+      "instance_cost": 0.117828,
+      "api_calls": 3
+    },
+    "config": {
+      "agent": {
+        "system_template": "{{chatunitest_system}}\n{%- if condition in (\"FC\", \"FCV\") %}\n{%- set before, after = (\"@Before\", \"@After\") if junit == \"JUnit 4\" else (\"@BeforeEach\", \"@AfterEach\") %}\nThe tests may run in any order together with the project's other tests in the same JVM, so they must not change state that other tests see: if a test changes a static field, a singleton (e.g. an object returned by getInstance()), a system property, or any field set by reflection, save the original value before changing it (in {{before}}) and restore it in an {{after}} method.\n{%- endif %}\n{%- if condition == \"FCV\" %}\nEach test must pass no matter which tests ran before it: do not assume that shared state (static fields, singletons, system properties) is in its default state; set up the state your test needs in {{before}}.\n{%- endif %}\n\nYou can run bash commands with the bash tool, in the project's repository.\n",
+        "instance_template": "{{chatunitest_user}}\n\n## How to work\n\nYou are in the project's repository: {{project_root}} (JDK {{java}}, Maven offline).\nEvery bash command runs in a new shell starting in that directory. You can read any file of the\nproject (e.g. with cat, sed -n, grep) to find what you need.\n{%- if condition == \"T\" %}\n\nBefore writing your test, read the project's existing tests for this class:\n{{existing_test}}\nYour test class will be added to the project's test suite next to them.\n{%- endif %}\n{%- set n = 1 if condition in (\"F\", \"N\", \"FC\", \"FCV\") else 0 %}\n{% if condition in (\"F\", \"N\", \"FC\", \"FCV\") %}\n1. Read the project's existing tests first. They are in {{test_dir}}; read the ones you need.\n{%- if condition in (\"F\", \"FC\", \"FCV\") %}\n   Your test class will be added to the project's test suite next to them.\n{%- endif %}\n{%- endif %}\n{{1 + n}}. Write the {{junit}} test class `{{test_class}}` (package `{{package}}`) to\n   {{test_path}}\n   Do not change any other file of the project.\n{%- if condition != \"A\" %}\n   Text in your reply is not saved: write the test file with a bash command (e.g. `cat > {{test_path}} << 'EOF'`).\n{%- endif %}\n{{2 + n}}. Compile and run it with:\n   {{test_cmd}}\n{%- if condition in (\"A\", \"T\", \"F\", \"N\", \"FC\", \"FCV\") %}\n   Run only your own test class.\n{%- else %}\n   You can also run the module's whole test suite with:\n   {{suite_cmd}}\n{%- endif %}\n{{3 + n}}. Fix it until it compiles and its tests pass.\n{%- if condition in (\"FC\", \"FCV\") %}\n   If the test changes a static field, a singleton or a field set by reflection, save the original value and restore it in an {{\"@After\" if junit == \"JUnit 4\" else \"@AfterEach\"}} method.\n{%- endif %}\n{{4 + n}}. Then finish by running `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` as its own command.\n",
+        "step_limit": 40,
+        "cost_limit": 3.0,
+        "wall_time_limit_seconds": 3600,
+        "max_consecutive_format_errors": 3,
+        "output_path": "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/out_FCV/runs/row_025/trajectory.json"
+      },
+      "agent_type": "minisweagent.agents.default.DefaultAgent",
+      "model": {
+        "model_name": "anthropic/claude-opus-5-5",
+        "model_kwargs": {
+          "drop_params": true
+        },
+        "litellm_model_registry": null,
+        "set_cache_control": null,
+        "cost_tracking": "default",
+        "format_error_template": "{{ error }}",
+        "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>The output was too long; showing the first and last 5000 characters.</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n",
+        "multimodal_regex": ""
+      },
+      "model_type": "minisweagent.models.litellm_model.LitellmModel",
+      "environment": {
+        "cwd": "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_025/marineapi0a1f308/Flaky",
+        "env": {
+          "JAVA_HOME": "/usr/lib/jvm/java-8-openjdk-amd64",
+          "PATH": "/usr/lib/jvm/java-8-openjdk-amd64/bin:/home/dev4nshi/.local/bin:/home/dev4nshi/bin:/home/dev4nshi/.local/bin:/home/dev4nshi/bin:/home/dev4nshi/.nvm/versions/node/v22.23.4/bin:/home/dev4nshi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_2.7.11.0_x64__8wekyb3d8bbwe:/mnt/c/Python314/Scripts/:/mnt/c/Python314/:/mnt/c/windows/system32:/mnt/c/windows:/mnt/c/windows/System32/Wbem:/mnt/c/windows/System32/WindowsPowerShell/v1.0/:/mnt/c/windows/System32/OpenSSH/:/mnt/c/ProgramData/chocolatey/bin:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/Git/cmd:/mnt/c/Users/Amita/.local/bin:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python313/Scripts/:/mnt/c/Users/Amita/AppData/Local/Programs/Python/Python313/:/mnt/c/Users/Amita/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/Amita/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/Amita/AppData/Roaming/npm:/mnt/c/Users/Amita/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/snap/bin",
+          "PAGER": "cat",
+          "MANPAGER": "cat",
+          "LESS": "-R"
+        },
+        "timeout": 1800
+      },
+      "environment_type": "minisweagent.environments.local.LocalEnvironment"
+    },
+    "mini_version": "2.4.6",
+    "exit_status": "Submitted",
+    "submission": ""
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Please help me generate a whole JUnit test for a focal method in a focal class.\nI will provide the following information of the focal method:\n1. Required dependencies to import.\n2. The focal class signature.\n3. Source code of the focal method.\n4. Signatures of r methods and fields in the class.\nI will provide followotheing brief information if the focal method has dependencies:\n1. Signatures of dependent classes.\n2. Signatures of dependent methods and fields in the dependent classes.\nI need you to create a whole unit test using JUnit 4, ensuring optimal branch and line coverage. Compile without errors, and use reflection to invoke private methods. No additional explanations required.\nThe tests may run in any order together with the project's other tests in the same JVM, so they must not change state that other tests see: if a test changes a static field, a singleton (e.g. an object returned by getInstance()), a system property, or any field set by reflection, save the original value before changing it (in @Before) and restore it in an @After method.\nEach test must pass no matter which tests ran before it: do not assume that shared state (static fields, singletons, system properties) is in its default state; set up the state your test needs in @Before.\n\nYou can run bash commands with the bash tool, in the project's repository."
+    },
+    {
+      "role": "user",
+      "content": "The focal method is `sentenceRead(AISSentence)` in the focal class `AbstractAISMessageListener`, and their information is\n```net.sf.marineapi.ais.event\nimport net.sf.marineapi.ais.parser.AISMessageFactory;\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.nmea.event.AbstractSentenceListener;\nimport net.sf.marineapi.nmea.event.SentenceListener;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\nimport net.sf.marineapi.util.GenericTypeResolver;\nimport java.util.LinkedList;\nimport java.util.Queue;\npublic abstract class AbstractAISMessageListener {\nfinal Class<?> messageType;\nprivate final Queue<AISSentence> queue = new LinkedList<>();\nprivate final AISMessageFactory factory = AISMessageFactory.getInstance();\n@Override\n    @SuppressWarnings(\"unchecked\")    \n    public final void sentenceRead(AISSentence sentence) {\n\n        if (sentence.isFirstFragment()) {\n            queue.clear();\n        }\n\n        queue.add(sentence);\n\n        if (sentence.isLastFragment()) {\n            AISSentence[] sentences = queue.toArray(new AISSentence[queue.size()]);\n            try {\n                AISMessage message = factory.create(sentences);\n                if (messageType.isAssignableFrom(message.getClass())) {\n                    onMessage((T) message);\n                }\n            } catch (IllegalArgumentException iae) {\n                // never mind incorrect order or unsupported message types\n            }\n        }\n    }\n}```.\n    Signatures of Other methods in the focal class are `public AbstractAISMessageListener(){}\npublic AbstractAISMessageListener(Class<T> c){}\n\n\n`.\n    The brief information of dependent class `net.sf.marineapi.util.GenericTypeResolver` is\n    ```net.sf.marineapi.util\nimport java.lang.reflect.ParameterizedType;\nimport java.lang.reflect.Type;\nimport java.lang.reflect.TypeVariable;\nimport java.util.HashMap;\nimport java.util.Map;\npublic final class GenericTypeResolver {\n\nprivate GenericTypeResolver() { }\n\n\n}```.\n    The brief information of dependent class `net.sf.marineapi.ais.parser.AISMessageFactory` is\n    ```net.sf.marineapi.ais.parser\nimport java.lang.reflect.Constructor;\nimport java.util.HashMap;\nimport java.util.Map;\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.util.Sixbit;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\npublic class AISMessageFactory {\nprivate static AISMessageFactory instance;\nprivate Map<Integer, Class<? extends AISMessage>> parsers;\nprivate AISMessageFactory() {\n        parsers = new HashMap<Integer, Class<? extends AISMessage>>(7);\n        parsers.put(1, AISMessage01Parser.class);\n        parsers.put(2, AISMessage02Parser.class);\n        parsers.put(3, AISMessage03Parser.class);\n        parsers.put(4, AISMessage04Parser.class);\n        parsers.put(5, AISMessage05Parser.class);\n        parsers.put(9, AISMessage09Parser.class);\n        parsers.put(18, AISMessage18Parser.class);\n        parsers.put(19, AISMessage19Parser.class);\n        parsers.put(21, AISMessage21Parser.class);\n        parsers.put(24, AISMessage24Parser.class);\n    }\n\npublic static AISMessageFactory getInstance(){}\npublic AISMessage create(AISSentence... sentences) {\n\n        AISMessageParser parser = new AISMessageParser(sentences);\n\n        if (!parsers.containsKey(parser.getMessageType())) {\n            String msg = String.format(\"no parser for message type %d\", parser.getMessageType());\n            throw new IllegalArgumentException(msg);\n        }\n\n        AISMessage result;\n        Class<? extends AISMessage> c = parsers.get(parser.getMessageType());\n        try {\n            Constructor<? extends AISMessage> co = c.getConstructor(Sixbit.class);\n            result = co.newInstance(parser.getSixbit());\n        } catch (Exception e) {\n            throw new IllegalStateException(e.getCause());\n        }\n\n        return result;\n    }\n}```.\n    The brief information of dependent class `net.sf.marineapi.ais.event.AbstractAISMessageListener` is\n    ```net.sf.marineapi.ais.event\nimport net.sf.marineapi.ais.parser.AISMessageFactory;\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.nmea.event.AbstractSentenceListener;\nimport net.sf.marineapi.nmea.event.SentenceListener;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\nimport net.sf.marineapi.util.GenericTypeResolver;\nimport java.util.LinkedList;\nimport java.util.Queue;\npublic abstract class AbstractAISMessageListener {\nfinal Class<?> messageType;\nprivate final Queue<AISSentence> queue = new LinkedList<>();\nprivate final AISMessageFactory factory = AISMessageFactory.getInstance();\npublic AbstractAISMessageListener() {\n        this.messageType = GenericTypeResolver.resolve(\n                getClass(), AbstractAISMessageListener.class);\n    }\npublic AbstractAISMessageListener(Class<T> c) {\n        this.messageType = c;\n    }\n\n\npublic abstract void onMessage(T msg);\n}```.\n    The brief information of dependent class `net.sf.marineapi.nmea.sentence.AISSentence` is\n    ```net.sf.marineapi.nmea.sentence\n\npublic interface AISSentence {\n\nint getNumberOfFragments();\nint getFragmentNumber();\nString getMessageId();\nString getRadioChannel();\nString getPayload();\nint getFillBits();\nboolean isFirstFragment();\nboolean isLastFragment();\n}```.\n\n\n## How to work\n\nYou are in the project's repository: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_025/marineapi0a1f308/Flaky (JDK 8, Maven offline).\nEvery bash command runs in a new shell starting in that directory. You can read any file of the\nproject (e.g. with cat, sed -n, grep) to find what you need.\n\n1. Read the project's existing tests first. They are in src/test/java; read the ones you need.\n   Your test class will be added to the project's test suite next to them.\n2. Write the JUnit 4 test class `AbstractAISMessageListener_sentenceRead_0_0_Test` (package `net.sf.marineapi.ais.event`) to\n   /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_025/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListener_sentenceRead_0_0_Test.java\n   Do not change any other file of the project.\n   Text in your reply is not saved: write the test file with a bash command (e.g. `cat > /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_025/marineapi0a1f308/Flaky/src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListener_sentenceRead_0_0_Test.java << 'EOF'`).\n3. Compile and run it with:\n   cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_025/marineapi0a1f308/Flaky && mvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AbstractAISMessageListener_sentenceRead_0_0_Test 2>&1 | tail -n 80\n   Run only your own test class.\n4. Fix it until it compiles and its tests pass.\n   If the test changes a static field, a singleton or a field set by reflection, save the original value and restore it in an @After method.\n5. Then finish by running `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` as its own command."
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 0,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"ls src/test/java/net/sf/marineapi/ais/event/; sed -n 1,200p src/test/java/net/sf/marineapi/ais/event/*.java | head -150; cat src/main/java/net/sf/marineapi/ais/event/AbstractAISMessageListener.java | sed -n 1,80p | grep -n \\\"class\\\\|T>\\\"\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01XUmE6U54xNUgJK4v8FfMun",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": null
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "ls src/test/java/net/sf/marineapi/ais/event/; sed -n 1,200p src/test/java/net/sf/marineapi/ais/event/*.java | head -150; cat src/main/java/net/sf/marineapi/ais/event/AbstractAISMessageListener.java | sed -n 1,80p | grep -n \"class\\|T>\"",
+            "tool_call_id": "toolu_01XUmE6U54xNUgJK4v8FfMun"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-73fbc839-bec6-4c5b-8b30-f9ecaec02f34",
+          "created": 1795970297,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"ls src/test/java/net/sf/marineapi/ais/event/; sed -n 1,200p src/test/java/net/sf/marineapi/ais/event/*.java | head -150; cat src/main/java/net/sf/marineapi/ais/event/AbstractAISMessageListener.java | sed -n 1,80p | grep -n \\\"class\\\\|T>\\\"\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01XUmE6U54xNUgJK4v8FfMun",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": null
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 165,
+            "prompt_tokens": 3806,
+            "total_tokens": 3971,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "text_tokens": 165
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 3806,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.018524,
+        "timestamp": 1795970297.6048021
+      }
+    },
+    {
+      "content": "<returncode>0</returncode>\n<output>\nAbstractAISMessageListenerTest.java\npackage net.sf.marineapi.ais.event;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.ais.parser.AISMessageFactory;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\nimport net.sf.marineapi.util.GenericTypeResolver;\nimport org.junit.Test;\n\nimport static org.junit.Assert.assertEquals;\nimport static org.junit.Assert.assertNull;\nimport static org.junit.Assert.fail;\n\npublic class AbstractAISMessageListenerTest {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private final AISMessageFactory mf = AISMessageFactory.getInstance();\n\n    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\n    private final AISMessage01 MSG_01 = (AISMessage01) mf.create(AIS_01);\n\n    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\");\n    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,3,B,1@0000000000000,2*55\");\n    private final AISMessage05 MSG_05 = (AISMessage05) mf.create(AIS_05_1, AIS_05_2);\n\n    @Test\n    public void testConstructor() {\n\n        BasicListener bl = new BasicListener();\n\n        assertNull(bl.received);\n        assertEquals(bl.messageType, AISMessage01.class);\n    }\n\n    @Test\n    public void testParametrizedConstructor() {\n\n        ExtendedBasicListener ebl = new ExtendedBasicListener();\n\n        assertNull(ebl.get());\n        assertEquals(ebl.messageType, AISMessage01.class);\n    }\n\n    @Test\n    public void testOnMessageWithExpectedMessage() {\n\n        BasicListener bl = new BasicListener();\n\n        bl.sentenceRead(AIS_01);\n        assertEquals(bl.received.toString(), MSG_01.toString());\n    }\n\n    @Test\n    public void testSequenceListener() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertEquals(sl.received.toString(), MSG_05.toString());\n    }\n\n    @Test\n    public void testSequenceListenerWithIncorrectOrder() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_2);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertEquals(sl.received.toString(), MSG_05.toString());\n    }\n\n    @Test\n    public void testSequenceListenerWithMixedOrder() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_01);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertNull(sl.received);\n    }\n\n    @Test\n    public void testBasicListenerWithUnexpectedMessage() {\n\n        BasicListener bl = new BasicListener();\n        bl.sentenceRead(AIS_05_1);\n        bl.sentenceRead(AIS_05_2);\n\n        assertNull(bl.received);\n    }\n\n    @Test\n    public void testGenericsListener() {\n\n        GenericsListener<Integer, AISMessage01> gl = new GenericsListener<>(AISMessage01.class);\n        gl.sentenceRead(AIS_01);\n\n        assertEquals(gl.received.toString(), MSG_01.toString());\n        assertEquals(\"1\", gl.dummy(1));\n    }\n\n    @Test\n    public void testGenericsListenerDefaultConstructorThrows() {\n        try {\n            GenericsListener<Integer, AISMessage01> gl = new GenericsListener<>();\n            fail(\"exception not thrown, resolved to \" + gl.messageType);\n        } catch (IllegalStateException ise) {\n            assertEquals(\"Cannot resolve generic type <T>, use constructor with Class<T> param.\", ise.getMessage());\n        } catch (Exception e) {\n            fail(\"unexpected exception thrown: \" + e.getMessage());\n        }\n    }\n\n\n    /** Listeners **/\n\n    class BasicListener extends AbstractAISMessageListener<AISMessage01> {\n        AISMessage01 received;\n        @Override\n        public void onMessage(AISMessage01 msg) {\n            this.received = msg;\n        }\n    }\n\n    class ExtendedBasicListener extends BasicListener {\n        AISMessage01 get() { return super.received; }\n    }\n\n    class SequenceListener extends AbstractAISMessageListener<AISMessage05> {\n        AISMessage05 received;\n        @Override\n        public void onMessage(AISMessage05 msg) {\n            this.received = msg;\n        }\n    }\n35: * Abstract listener for AIS messages. Extend this class to create a listener\n44: * This class is based on {@link AbstractSentenceListener} and thus it has the\n50: * @param <T> AIS message type to be listened.\n54:public abstract class AbstractAISMessageListener<T extends AISMessage>\n71:                getClass(), AbstractAISMessageListener.class);\n</output>",
+      "extra": {
+        "raw_output": "AbstractAISMessageListenerTest.java\npackage net.sf.marineapi.ais.event;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.ais.parser.AISMessageFactory;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\nimport net.sf.marineapi.util.GenericTypeResolver;\nimport org.junit.Test;\n\nimport static org.junit.Assert.assertEquals;\nimport static org.junit.Assert.assertNull;\nimport static org.junit.Assert.fail;\n\npublic class AbstractAISMessageListenerTest {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private final AISMessageFactory mf = AISMessageFactory.getInstance();\n\n    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\n    private final AISMessage01 MSG_01 = (AISMessage01) mf.create(AIS_01);\n\n    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\");\n    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,3,B,1@0000000000000,2*55\");\n    private final AISMessage05 MSG_05 = (AISMessage05) mf.create(AIS_05_1, AIS_05_2);\n\n    @Test\n    public void testConstructor() {\n\n        BasicListener bl = new BasicListener();\n\n        assertNull(bl.received);\n        assertEquals(bl.messageType, AISMessage01.class);\n    }\n\n    @Test\n    public void testParametrizedConstructor() {\n\n        ExtendedBasicListener ebl = new ExtendedBasicListener();\n\n        assertNull(ebl.get());\n        assertEquals(ebl.messageType, AISMessage01.class);\n    }\n\n    @Test\n    public void testOnMessageWithExpectedMessage() {\n\n        BasicListener bl = new BasicListener();\n\n        bl.sentenceRead(AIS_01);\n        assertEquals(bl.received.toString(), MSG_01.toString());\n    }\n\n    @Test\n    public void testSequenceListener() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertEquals(sl.received.toString(), MSG_05.toString());\n    }\n\n    @Test\n    public void testSequenceListenerWithIncorrectOrder() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_2);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertEquals(sl.received.toString(), MSG_05.toString());\n    }\n\n    @Test\n    public void testSequenceListenerWithMixedOrder() {\n\n        SequenceListener sl = new SequenceListener();\n\n        sl.sentenceRead(AIS_05_1);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_01);\n        assertNull(sl.received);\n\n        sl.sentenceRead(AIS_05_2);\n        assertNull(sl.received);\n    }\n\n    @Test\n    public void testBasicListenerWithUnexpectedMessage() {\n\n        BasicListener bl = new BasicListener();\n        bl.sentenceRead(AIS_05_1);\n        bl.sentenceRead(AIS_05_2);\n\n        assertNull(bl.received);\n    }\n\n    @Test\n    public void testGenericsListener() {\n\n        GenericsListener<Integer, AISMessage01> gl = new GenericsListener<>(AISMessage01.class);\n        gl.sentenceRead(AIS_01);\n\n        assertEquals(gl.received.toString(), MSG_01.toString());\n        assertEquals(\"1\", gl.dummy(1));\n    }\n\n    @Test\n    public void testGenericsListenerDefaultConstructorThrows() {\n        try {\n            GenericsListener<Integer, AISMessage01> gl = new GenericsListener<>();\n            fail(\"exception not thrown, resolved to \" + gl.messageType);\n        } catch (IllegalStateException ise) {\n            assertEquals(\"Cannot resolve generic type <T>, use constructor with Class<T> param.\", ise.getMessage());\n        } catch (Exception e) {\n            fail(\"unexpected exception thrown: \" + e.getMessage());\n        }\n    }\n\n\n    /** Listeners **/\n\n    class BasicListener extends AbstractAISMessageListener<AISMessage01> {\n        AISMessage01 received;\n        @Override\n        public void onMessage(AISMessage01 msg) {\n            this.received = msg;\n        }\n    }\n\n    class ExtendedBasicListener extends BasicListener {\n        AISMessage01 get() { return super.received; }\n    }\n\n    class SequenceListener extends AbstractAISMessageListener<AISMessage05> {\n        AISMessage05 received;\n        @Override\n        public void onMessage(AISMessage05 msg) {\n            this.received = msg;\n        }\n    }\n35: * Abstract listener for AIS messages. Extend this class to create a listener\n44: * This class is based on {@link AbstractSentenceListener} and thus it has the\n50: * @param <T> AIS message type to be listened.\n54:public abstract class AbstractAISMessageListener<T extends AISMessage>\n71:                getClass(), AbstractAISMessageListener.class);\n",
+        "returncode": 0,
+        "timestamp": 1795970297.6743639,
+        "exception_info": ""
+      },
+      "tool_call_id": "toolu_01XUmE6U54xNUgJK4v8FfMun",
+      "role": "tool"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 1,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"cat > src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListener_sentenceRead_0_0_Test.java << 'EOF'\\npackage net.sf.marineapi.ais.event;\\n\\nimport static org.junit.Assert.*;\\n\\nimport java.util.ArrayList;\\nimport java.util.List;\\n\\nimport net.sf.marineapi.ais.message.AISMessage;\\nimport net.sf.marineapi.ais.message.AISMessage01;\\nimport net.sf.marineapi.ais.message.AISMessage05;\\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\\nimport net.sf.marineapi.nmea.sentence.AISSentence;\\nimport org.junit.Test;\\n\\npublic class AbstractAISMessageListener_sentenceRead_0_0_Test {\\n\\n    private final SentenceFactory sf = SentenceFactory.getInstance();\\n    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\\\");\\n    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,3,B,1@0000000000000,2*55\\\");\\n\\n    static class Collector<T extends AISMessage> extends AbstractAISMessageListener<T> {\\n        final List<T> received = new ArrayList<>();\\n        Collector(Class<T> c) { super(c); }\\n        @Override\\n        public void onMessage(T msg) { received.add(msg); }\\n    }\\n\\n    @Test\\n    public void singleFragmentMatching() {\\n        Collector<AISMessage01> c = new Collector<>(AISMessage01.class);\\n        c.sentenceRead(AIS_01);\\n        assertEquals(1, c.received.size());\\n        assertEquals(1, c.received.get(0).getMessageType());\\n    }\\n\\n    @Test\\n    public void singleFragmentSupertype() {\\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\\n        c.sentenceRead(AIS_01);\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(2, c.received.size());\\n    }\\n\\n    @Test\\n    public void nonMatchingType() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_01);\\n        assertTrue(c.received.isEmpty());\\n    }\\n\\n    @Test\\n    public void multiFragment() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_1);\\n        assertTrue(c.received.isEmpty());\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(1, c.received.size());\\n    }\\n\\n    @Test\\n    public void wrongOrderIgnored() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_2);\\n        assertTrue(c.received.isEmpty());\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(1, c.received.size());\\n    }\\n\\n    @Test\\n    public void mixedOrderIgnored() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_01);\\n        c.sentenceRead(AIS_05_2);\\n        assertTrue(c.received.isEmpty());\\n    }\\n\\n    @Test\\n    public void unsupportedTypeIgnored() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,63aEOK?P00PD2wVMdLDRhgvL289?,0\\\");\\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\\n        c.sentenceRead(s);\\n        assertTrue(c.received.isEmpty());\\n    }\\n}\\nEOF\\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AbstractAISMessageListener_sentenceRead_0_0_Test 2>&1 | grep -E \\\"Tests run|ERROR|FAIL\\\" | head -20\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01Nww7jt9MozqNDzPm5GFb2M",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "reasoning_content": "",
+      "thinking_blocks": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDE1Zo6qWBa3+nVwiFBoMIsekVq9l9ysmQ5cXIjBCmbGiJ5ONGXDnfX8n10nYUN0uwmmNZoR+h1FkoPBhbkQFeU5NBOrzgtKhvMbl7k0q5wiroGZd3Bx5OpoiIRWORKBOlNSvyWMvuS91GYhdv39xjgYTqOwKoCHrtBmZuifvR0wKs+Z96v5at8wBPuLq7ZmNKiVhuMAAPFbX4slac2zyAwoavr+6PclFtJHjbvm1w8GHEkqAPkB3Aku+5VQA3zWV2BUnCAIGwKgsT9DDwegvQv6ea/XSw4pWeS2Ia3r1RO2r9eBp77+hcDrGXPlX0p/tlJR4Zr+jJg1QA/DBwbFiv9YqJyedDfPxj62JZlbUTh9vl7egvWgXKWT24dvguMJ+1l2ecsamDFFRnoy64CFSjo170TjV/amnL2CzIoP4QWVLxoPpsKK6FBX0nGx6kd1m9lAsWso9ibNKpc5vlAKFfxcPjrPJDeJwX+dzZ2YM3aAER9rXXx1YwF7K8Qyb4UipmxgppcSu92WVOe3tQ3d1cUxKYzDzBlhjFB+OzVUO12e7I3ziWITKcabMngi2wHP9ZR7HtohLtl26kuyi2MjZgmd8zISKn5ruWUOWPcOG9ovul9XyCME/M6ooNF+l9AAzZexYv81yvJyGTPUQA5Ype28h2gPKgUYGLKqICsLlxBGXUWm18ZkDaqUuhhdbACYXs1MWsNtZf7Bbr/7DT7sbs0beG7xUhCWoM3n5N0X4QJp2J3l6M5uAgWDLb2kpGotTCamUoR/Wkiu8yQJGLEU/1q+nyIfAK2IXzzsNiV/LF+8Y0fk2HrnClFFkmvxoH5W/F71NFRoyiyGQb3u2ypECBaHFe8GU/dGeUmXcpgZvGe4w6nvyIqzkLNbrovBMA0/qfx5Aq5Y0vS6Wb2nn0TcINoSNxuO90BPW66C5upPPCpOcQHctPT+dm9Q2JWOODSHBo0YNq3Prsd9kHmHd/WKrwj4Q1IrM2OAcyeQ+2QrLGH3YkLnPGKR8/64fGRTQ5FZtFpddfCda+3D5r3+TyD7oZLd5DeU7ytG/47Me6uX4y+kKJ7Vm4eHbcmY+JVDmX5R+bBvJGsmAevUmqw5TS5m0w58ifGsIgDUE55LClUAXeiuvqEbehOn3W2VZOlJThlzVTyDOmYJz5YhTmOnuGV2zvmQZaX3CvzgoWJbawthXfRPIgbds9BlCbv4QM4Rp8fRtd+SOdt3/tOE/WnwpM+wNlD6TUM1hajR10zQVBsrpl2P1m+OohVPiNPCgAKIQe3ZmUWv69130JLh8rZWUxxaFK1x4YnR03ZsKeHm1GObWdp/v/OvCr+3+CSayevIdb/u2iJE4sBfseB+olTM9MhrGZBbTIrHUCR7QsVRZ8FHVqfgfCFxJagI6Kn9eqGJvtwZGxYbk5oe9OhtcnA+vRMZiLCVvJ7d90rdXmm2GaOZkwz5Q0q9rtmIqzekt7cKctA10tOKHpFCwHdYSBf1A44XmajnN+itc/6jshyjizAlwbII9+nhiVQfmC77wBnCCRnYx1uPqF4n7avfDHWP5OcbhiAiDcfKLMppsKzaRQpFjNYK9m9a3ynNoF1woTayOKVBEkv+n0Cb0aBgB"
+        }
+      ],
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDE1Zo6qWBa3+nVwiFBoMIsekVq9l9ysmQ5cXIjBCmbGiJ5ONGXDnfX8n10nYUN0uwmmNZoR+h1FkoPBhbkQFeU5NBOrzgtKhvMbl7k0q5wiroGZd3Bx5OpoiIRWORKBOlNSvyWMvuS91GYhdv39xjgYTqOwKoCHrtBmZuifvR0wKs+Z96v5at8wBPuLq7ZmNKiVhuMAAPFbX4slac2zyAwoavr+6PclFtJHjbvm1w8GHEkqAPkB3Aku+5VQA3zWV2BUnCAIGwKgsT9DDwegvQv6ea/XSw4pWeS2Ia3r1RO2r9eBp77+hcDrGXPlX0p/tlJR4Zr+jJg1QA/DBwbFiv9YqJyedDfPxj62JZlbUTh9vl7egvWgXKWT24dvguMJ+1l2ecsamDFFRnoy64CFSjo170TjV/amnL2CzIoP4QWVLxoPpsKK6FBX0nGx6kd1m9lAsWso9ibNKpc5vlAKFfxcPjrPJDeJwX+dzZ2YM3aAER9rXXx1YwF7K8Qyb4UipmxgppcSu92WVOe3tQ3d1cUxKYzDzBlhjFB+OzVUO12e7I3ziWITKcabMngi2wHP9ZR7HtohLtl26kuyi2MjZgmd8zISKn5ruWUOWPcOG9ovul9XyCME/M6ooNF+l9AAzZexYv81yvJyGTPUQA5Ype28h2gPKgUYGLKqICsLlxBGXUWm18ZkDaqUuhhdbACYXs1MWsNtZf7Bbr/7DT7sbs0beG7xUhCWoM3n5N0X4QJp2J3l6M5uAgWDLb2kpGotTCamUoR/Wkiu8yQJGLEU/1q+nyIfAK2IXzzsNiV/LF+8Y0fk2HrnClFFkmvxoH5W/F71NFRoyiyGQb3u2ypECBaHFe8GU/dGeUmXcpgZvGe4w6nvyIqzkLNbrovBMA0/qfx5Aq5Y0vS6Wb2nn0TcINoSNxuO90BPW66C5upPPCpOcQHctPT+dm9Q2JWOODSHBo0YNq3Prsd9kHmHd/WKrwj4Q1IrM2OAcyeQ+2QrLGH3YkLnPGKR8/64fGRTQ5FZtFpddfCda+3D5r3+TyD7oZLd5DeU7ytG/47Me6uX4y+kKJ7Vm4eHbcmY+JVDmX5R+bBvJGsmAevUmqw5TS5m0w58ifGsIgDUE55LClUAXeiuvqEbehOn3W2VZOlJThlzVTyDOmYJz5YhTmOnuGV2zvmQZaX3CvzgoWJbawthXfRPIgbds9BlCbv4QM4Rp8fRtd+SOdt3/tOE/WnwpM+wNlD6TUM1hajR10zQVBsrpl2P1m+OohVPiNPCgAKIQe3ZmUWv69130JLh8rZWUxxaFK1x4YnR03ZsKeHm1GObWdp/v/OvCr+3+CSayevIdb/u2iJE4sBfseB+olTM9MhrGZBbTIrHUCR7QsVRZ8FHVqfgfCFxJagI6Kn9eqGJvtwZGxYbk5oe9OhtcnA+vRMZiLCVvJ7d90rdXmm2GaOZkwz5Q0q9rtmIqzekt7cKctA10tOKHpFCwHdYSBf1A44XmajnN+itc/6jshyjizAlwbII9+nhiVQfmC77wBnCCRnYx1uPqF4n7avfDHWP5OcbhiAiDcfKLMppsKzaRQpFjNYK9m9a3ynNoF1woTayOKVBEkv+n0Cb0aBgB"
+          }
+        ]
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "cat > src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListener_sentenceRead_0_0_Test.java << 'EOF'\npackage net.sf.marineapi.ais.event;\n\nimport static org.junit.Assert.*;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport net.sf.marineapi.ais.message.AISMessage;\nimport net.sf.marineapi.ais.message.AISMessage01;\nimport net.sf.marineapi.ais.message.AISMessage05;\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\nimport net.sf.marineapi.nmea.sentence.AISSentence;\nimport org.junit.Test;\n\npublic class AbstractAISMessageListener_sentenceRead_0_0_Test {\n\n    private final SentenceFactory sf = SentenceFactory.getInstance();\n    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\");\n    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\");\n    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\"!AIVDM,2,2,3,B,1@0000000000000,2*55\");\n\n    static class Collector<T extends AISMessage> extends AbstractAISMessageListener<T> {\n        final List<T> received = new ArrayList<>();\n        Collector(Class<T> c) { super(c); }\n        @Override\n        public void onMessage(T msg) { received.add(msg); }\n    }\n\n    @Test\n    public void singleFragmentMatching() {\n        Collector<AISMessage01> c = new Collector<>(AISMessage01.class);\n        c.sentenceRead(AIS_01);\n        assertEquals(1, c.received.size());\n        assertEquals(1, c.received.get(0).getMessageType());\n    }\n\n    @Test\n    public void singleFragmentSupertype() {\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\n        c.sentenceRead(AIS_01);\n        c.sentenceRead(AIS_05_1);\n        c.sentenceRead(AIS_05_2);\n        assertEquals(2, c.received.size());\n    }\n\n    @Test\n    public void nonMatchingType() {\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\n        c.sentenceRead(AIS_01);\n        assertTrue(c.received.isEmpty());\n    }\n\n    @Test\n    public void multiFragment() {\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\n        c.sentenceRead(AIS_05_1);\n        assertTrue(c.received.isEmpty());\n        c.sentenceRead(AIS_05_2);\n        assertEquals(1, c.received.size());\n    }\n\n    @Test\n    public void wrongOrderIgnored() {\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\n        c.sentenceRead(AIS_05_2);\n        assertTrue(c.received.isEmpty());\n        c.sentenceRead(AIS_05_1);\n        c.sentenceRead(AIS_05_2);\n        assertEquals(1, c.received.size());\n    }\n\n    @Test\n    public void mixedOrderIgnored() {\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\n        c.sentenceRead(AIS_05_1);\n        c.sentenceRead(AIS_01);\n        c.sentenceRead(AIS_05_2);\n        assertTrue(c.received.isEmpty());\n    }\n\n    @Test\n    public void unsupportedTypeIgnored() {\n        AISSentence s = (AISSentence) sf.createParser(\"!AIVDM,1,1,,A,63aEOK?P00PD2wVMdLDRhgvL289?,0\");\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\n        c.sentenceRead(s);\n        assertTrue(c.received.isEmpty());\n    }\n}\nEOF\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AbstractAISMessageListener_sentenceRead_0_0_Test 2>&1 | grep -E \"Tests run|ERROR|FAIL\" | head -20",
+            "tool_call_id": "toolu_01Nww7jt9MozqNDzPm5GFb2M"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-d41cf4b9-1c01-4002-bbf2-1bb549aa45a0",
+          "created": 1795970312,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 1,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"cat > src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListener_sentenceRead_0_0_Test.java << 'EOF'\\npackage net.sf.marineapi.ais.event;\\n\\nimport static org.junit.Assert.*;\\n\\nimport java.util.ArrayList;\\nimport java.util.List;\\n\\nimport net.sf.marineapi.ais.message.AISMessage;\\nimport net.sf.marineapi.ais.message.AISMessage01;\\nimport net.sf.marineapi.ais.message.AISMessage05;\\nimport net.sf.marineapi.nmea.parser.SentenceFactory;\\nimport net.sf.marineapi.nmea.sentence.AISSentence;\\nimport org.junit.Test;\\n\\npublic class AbstractAISMessageListener_sentenceRead_0_0_Test {\\n\\n    private final SentenceFactory sf = SentenceFactory.getInstance();\\n    private final AISSentence AIS_01 = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,13aEOK?P00PD2wVMdLDRhgvL289?,0*26\\\");\\n    private final AISSentence AIS_05_1 = (AISSentence) sf.createParser(\\\"!AIVDM,2,1,3,B,55P5TL01VIaAL@7WKO@mBplU@<PDhh000000001S;AJ::4A80?4i@E53,0*3E\\\");\\n    private final AISSentence AIS_05_2 = (AISSentence) sf.createParser(\\\"!AIVDM,2,2,3,B,1@0000000000000,2*55\\\");\\n\\n    static class Collector<T extends AISMessage> extends AbstractAISMessageListener<T> {\\n        final List<T> received = new ArrayList<>();\\n        Collector(Class<T> c) { super(c); }\\n        @Override\\n        public void onMessage(T msg) { received.add(msg); }\\n    }\\n\\n    @Test\\n    public void singleFragmentMatching() {\\n        Collector<AISMessage01> c = new Collector<>(AISMessage01.class);\\n        c.sentenceRead(AIS_01);\\n        assertEquals(1, c.received.size());\\n        assertEquals(1, c.received.get(0).getMessageType());\\n    }\\n\\n    @Test\\n    public void singleFragmentSupertype() {\\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\\n        c.sentenceRead(AIS_01);\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(2, c.received.size());\\n    }\\n\\n    @Test\\n    public void nonMatchingType() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_01);\\n        assertTrue(c.received.isEmpty());\\n    }\\n\\n    @Test\\n    public void multiFragment() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_1);\\n        assertTrue(c.received.isEmpty());\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(1, c.received.size());\\n    }\\n\\n    @Test\\n    public void wrongOrderIgnored() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_2);\\n        assertTrue(c.received.isEmpty());\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_05_2);\\n        assertEquals(1, c.received.size());\\n    }\\n\\n    @Test\\n    public void mixedOrderIgnored() {\\n        Collector<AISMessage05> c = new Collector<>(AISMessage05.class);\\n        c.sentenceRead(AIS_05_1);\\n        c.sentenceRead(AIS_01);\\n        c.sentenceRead(AIS_05_2);\\n        assertTrue(c.received.isEmpty());\\n    }\\n\\n    @Test\\n    public void unsupportedTypeIgnored() {\\n        AISSentence s = (AISSentence) sf.createParser(\\\"!AIVDM,1,1,,A,63aEOK?P00PD2wVMdLDRhgvL289?,0\\\");\\n        Collector<AISMessage> c = new Collector<>(AISMessage.class);\\n        c.sentenceRead(s);\\n        assertTrue(c.received.isEmpty());\\n    }\\n}\\nEOF\\nmvn -B -o test  -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository -Dtest=AbstractAISMessageListener_sentenceRead_0_0_Test 2>&1 | grep -E \\\"Tests run|ERROR|FAIL\\\" | head -20\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01Nww7jt9MozqNDzPm5GFb2M",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "reasoning_content": "",
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDE1Zo6qWBa3+nVwiFBoMIsekVq9l9ysmQ5cXIjBCmbGiJ5ONGXDnfX8n10nYUN0uwmmNZoR+h1FkoPBhbkQFeU5NBOrzgtKhvMbl7k0q5wiroGZd3Bx5OpoiIRWORKBOlNSvyWMvuS91GYhdv39xjgYTqOwKoCHrtBmZuifvR0wKs+Z96v5at8wBPuLq7ZmNKiVhuMAAPFbX4slac2zyAwoavr+6PclFtJHjbvm1w8GHEkqAPkB3Aku+5VQA3zWV2BUnCAIGwKgsT9DDwegvQv6ea/XSw4pWeS2Ia3r1RO2r9eBp77+hcDrGXPlX0p/tlJR4Zr+jJg1QA/DBwbFiv9YqJyedDfPxj62JZlbUTh9vl7egvWgXKWT24dvguMJ+1l2ecsamDFFRnoy64CFSjo170TjV/amnL2CzIoP4QWVLxoPpsKK6FBX0nGx6kd1m9lAsWso9ibNKpc5vlAKFfxcPjrPJDeJwX+dzZ2YM3aAER9rXXx1YwF7K8Qyb4UipmxgppcSu92WVOe3tQ3d1cUxKYzDzBlhjFB+OzVUO12e7I3ziWITKcabMngi2wHP9ZR7HtohLtl26kuyi2MjZgmd8zISKn5ruWUOWPcOG9ovul9XyCME/M6ooNF+l9AAzZexYv81yvJyGTPUQA5Ype28h2gPKgUYGLKqICsLlxBGXUWm18ZkDaqUuhhdbACYXs1MWsNtZf7Bbr/7DT7sbs0beG7xUhCWoM3n5N0X4QJp2J3l6M5uAgWDLb2kpGotTCamUoR/Wkiu8yQJGLEU/1q+nyIfAK2IXzzsNiV/LF+8Y0fk2HrnClFFkmvxoH5W/F71NFRoyiyGQb3u2ypECBaHFe8GU/dGeUmXcpgZvGe4w6nvyIqzkLNbrovBMA0/qfx5Aq5Y0vS6Wb2nn0TcINoSNxuO90BPW66C5upPPCpOcQHctPT+dm9Q2JWOODSHBo0YNq3Prsd9kHmHd/WKrwj4Q1IrM2OAcyeQ+2QrLGH3YkLnPGKR8/64fGRTQ5FZtFpddfCda+3D5r3+TyD7oZLd5DeU7ytG/47Me6uX4y+kKJ7Vm4eHbcmY+JVDmX5R+bBvJGsmAevUmqw5TS5m0w58ifGsIgDUE55LClUAXeiuvqEbehOn3W2VZOlJThlzVTyDOmYJz5YhTmOnuGV2zvmQZaX3CvzgoWJbawthXfRPIgbds9BlCbv4QM4Rp8fRtd+SOdt3/tOE/WnwpM+wNlD6TUM1hajR10zQVBsrpl2P1m+OohVPiNPCgAKIQe3ZmUWv69130JLh8rZWUxxaFK1x4YnR03ZsKeHm1GObWdp/v/OvCr+3+CSayevIdb/u2iJE4sBfseB+olTM9MhrGZBbTIrHUCR7QsVRZ8FHVqfgfCFxJagI6Kn9eqGJvtwZGxYbk5oe9OhtcnA+vRMZiLCVvJ7d90rdXmm2GaOZkwz5Q0q9rtmIqzekt7cKctA10tOKHpFCwHdYSBf1A44XmajnN+itc/6jshyjizAlwbII9+nhiVQfmC77wBnCCRnYx1uPqF4n7avfDHWP5OcbhiAiDcfKLMppsKzaRQpFjNYK9m9a3ynNoF1woTayOKVBEkv+n0Cb0aBgB"
+                  }
+                ],
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": [
+                    {
+                      "type": "thinking",
+                      "thinking": "",
+                      "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDE1Zo6qWBa3+nVwiFBoMIsekVq9l9ysmQ5cXIjBCmbGiJ5ONGXDnfX8n10nYUN0uwmmNZoR+h1FkoPBhbkQFeU5NBOrzgtKhvMbl7k0q5wiroGZd3Bx5OpoiIRWORKBOlNSvyWMvuS91GYhdv39xjgYTqOwKoCHrtBmZuifvR0wKs+Z96v5at8wBPuLq7ZmNKiVhuMAAPFbX4slac2zyAwoavr+6PclFtJHjbvm1w8GHEkqAPkB3Aku+5VQA3zWV2BUnCAIGwKgsT9DDwegvQv6ea/XSw4pWeS2Ia3r1RO2r9eBp77+hcDrGXPlX0p/tlJR4Zr+jJg1QA/DBwbFiv9YqJyedDfPxj62JZlbUTh9vl7egvWgXKWT24dvguMJ+1l2ecsamDFFRnoy64CFSjo170TjV/amnL2CzIoP4QWVLxoPpsKK6FBX0nGx6kd1m9lAsWso9ibNKpc5vlAKFfxcPjrPJDeJwX+dzZ2YM3aAER9rXXx1YwF7K8Qyb4UipmxgppcSu92WVOe3tQ3d1cUxKYzDzBlhjFB+OzVUO12e7I3ziWITKcabMngi2wHP9ZR7HtohLtl26kuyi2MjZgmd8zISKn5ruWUOWPcOG9ovul9XyCME/M6ooNF+l9AAzZexYv81yvJyGTPUQA5Ype28h2gPKgUYGLKqICsLlxBGXUWm18ZkDaqUuhhdbACYXs1MWsNtZf7Bbr/7DT7sbs0beG7xUhCWoM3n5N0X4QJp2J3l6M5uAgWDLb2kpGotTCamUoR/Wkiu8yQJGLEU/1q+nyIfAK2IXzzsNiV/LF+8Y0fk2HrnClFFkmvxoH5W/F71NFRoyiyGQb3u2ypECBaHFe8GU/dGeUmXcpgZvGe4w6nvyIqzkLNbrovBMA0/qfx5Aq5Y0vS6Wb2nn0TcINoSNxuO90BPW66C5upPPCpOcQHctPT+dm9Q2JWOODSHBo0YNq3Prsd9kHmHd/WKrwj4Q1IrM2OAcyeQ+2QrLGH3YkLnPGKR8/64fGRTQ5FZtFpddfCda+3D5r3+TyD7oZLd5DeU7ytG/47Me6uX4y+kKJ7Vm4eHbcmY+JVDmX5R+bBvJGsmAevUmqw5TS5m0w58ifGsIgDUE55LClUAXeiuvqEbehOn3W2VZOlJThlzVTyDOmYJz5YhTmOnuGV2zvmQZaX3CvzgoWJbawthXfRPIgbds9BlCbv4QM4Rp8fRtd+SOdt3/tOE/WnwpM+wNlD6TUM1hajR10zQVBsrpl2P1m+OohVPiNPCgAKIQe3ZmUWv69130JLh8rZWUxxaFK1x4YnR03ZsKeHm1GObWdp/v/OvCr+3+CSayevIdb/u2iJE4sBfseB+olTM9MhrGZBbTIrHUCR7QsVRZ8FHVqfgfCFxJagI6Kn9eqGJvtwZGxYbk5oe9OhtcnA+vRMZiLCVvJ7d90rdXmm2GaOZkwz5Q0q9rtmIqzekt7cKctA10tOKHpFCwHdYSBf1A44XmajnN+itc/6jshyjizAlwbII9+nhiVQfmC77wBnCCRnYx1uPqF4n7avfDHWP5OcbhiAiDcfKLMppsKzaRQpFjNYK9m9a3ynNoF1woTayOKVBEkv+n0Cb0aBgB"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 2017,
+            "prompt_tokens": 6089,
+            "total_tokens": 8106,
+            "completion_tokens_details": {
+              "reasoning_tokens": 233,
+              "text_tokens": 1784
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 6089,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.064696,
+        "timestamp": 1795970312.455616
+      }
+    },
+    {
+      "content": "<returncode>0</returncode>\n<output>\n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in net.sf.marineapi.ais.event.AbstractAISMessageListener_sentenceRead_0_0_Test\n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0\n</output>",
+      "extra": {
+        "raw_output": "[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in net.sf.marineapi.ais.event.AbstractAISMessageListener_sentenceRead_0_0_Test\n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0\n",
+        "returncode": 0,
+        "timestamp": 1795970321.1352456,
+        "exception_info": ""
+      },
+      "tool_call_id": "toolu_01Nww7jt9MozqNDzPm5GFb2M",
+      "role": "tool"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "index": 0,
+          "caller": {
+            "type": "direct"
+          },
+          "function": {
+            "arguments": "{\"command\": \"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\"}",
+            "name": "bash"
+          },
+          "id": "toolu_01Recaz4b4HPo75CH7w79aLm",
+          "type": "function"
+        }
+      ],
+      "function_call": null,
+      "provider_specific_fields": {
+        "citations": null,
+        "thinking_blocks": null
+      },
+      "extra": {
+        "actions": [
+          {
+            "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+            "tool_call_id": "toolu_01Recaz4b4HPo75CH7w79aLm"
+          }
+        ],
+        "response": {
+          "id": "chatcmpl-7cdc5708-6c6f-4d67-939c-ed79e46362c3",
+          "created": 1795970322,
+          "model": "claude-opus-5-5",
+          "object": "chat.completion",
+          "system_fingerprint": null,
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": null,
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "function": {
+                      "arguments": "{\"command\": \"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\"}",
+                      "name": "bash"
+                    },
+                    "id": "toolu_01Recaz4b4HPo75CH7w79aLm",
+                    "type": "function"
+                  }
+                ],
+                "function_call": null,
+                "provider_specific_fields": {
+                  "citations": null,
+                  "thinking_blocks": null
+                }
+              }
+            }
+          ],
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 8257,
+            "total_tokens": 8336,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "text_tokens": 79
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "text_tokens": 8257,
+              "image_tokens": null,
+              "video_tokens": null,
+              "cache_creation_tokens": 0,
+              "cache_creation_token_details": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              }
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "iterations": null,
+            "inference_geo": "global",
+            "speed": "standard",
+            "service_tier": "standard"
+          }
+        },
+        "cost": 0.034608,
+        "timestamp": 1795970323.0004923
+      }
+    },
+    {
+      "role": "exit",
+      "content": "",
+      "extra": {
+        "exit_status": "Submitted",
+        "submission": ""
+      }
+    }
+  ],
+  "trajectory_format": "mini-swe-agent-1.1"
+}
