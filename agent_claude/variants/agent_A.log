@@ -1,0 +1,153 @@
+Traceback (most recent call last):
+  File "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/run_agent.py", line 37, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+Traceback (most recent call last):
+  File "/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/run_agent.py", line 38, in <module>
+    from minisweagent.agents.default import DefaultAgent
+ModuleNotFoundError: No module named 'minisweagent'
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/dev4nshi/.config/mini-swe-agent/.env'
+row 1: copying blade=blade-core=e925dea
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_001/blade=blade-core=e925dea/Flaky && mvn -B install -pl blade-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 1: siblings of blade-core: built
+row 1: agent (A) on com.hellokaton.blade.options.StaticOptions#addStatic, JDK 11
+row 1: generated ['StaticOptions_addStatic_0_0_Test'] steps=3 cost=$0.0725 exit=Submitted other_changes=0
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/dev4nshi/.config/mini-swe-agent/.env'
+row 1: done (generated)
+row 2: copying blade=blade-core=e925dea
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_002/blade=blade-core=e925dea/Flaky && mvn -B install -pl blade-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 2: siblings of blade-core: built
+row 2: agent (A) on com.hellokaton.blade.options.StaticOptions#addStatic, JDK 11
+row 2: generated ['StaticOptions_addStatic_0_0_Test'] steps=3 cost=$0.0960 exit=Submitted other_changes=0
+row 3: copying blade=blade-core=e925dea
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_003/blade=blade-core=e925dea/Flaky && mvn -B install -pl blade-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 3: siblings of blade-core: built
+row 3: agent (A) on com.hellokaton.blade.options.StaticOptions#addStatic, JDK 11
+row 3: generated ['StaticOptions_addStatic_0_0_Test'] steps=3 cost=$0.0652 exit=Submitted other_changes=0
+row 4: copying shardingsphereelasticjobelasticjoblitecore4b9afa4
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_004/shardingsphereelasticjobelasticjoblitecore4b9afa4/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 4: siblings of elastic-job-lite-core: built
+row 4: agent (A) on io.elasticjob.lite.internal.schedule.JobRegistry#getCurrentShardingTotalCount, JDK 8
+row 4: generated ['JobRegistry_getCurrentShardingTotalCount_0_0_Test'] steps=3 cost=$0.0645 exit=Submitted other_changes=0
+row 5: copying shardingsphereelasticjobelasticjoblitecore4b9afa4
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_005/shardingsphereelasticjobelasticjoblitecore4b9afa4/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 5: siblings of elastic-job-lite-core: built
+row 5: agent (A) on io.elasticjob.lite.internal.schedule.JobRegistry#getCurrentShardingTotalCount, JDK 8
+row 5: generated ['JobRegistry_getCurrentShardingTotalCount_0_0_Test'] steps=3 cost=$0.0784 exit=Submitted other_changes=0
+row 6: copying shardingsphereelasticjobelasticjoblitecore4b9afa4
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_006/shardingsphereelasticjobelasticjoblitecore4b9afa4/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 6: siblings of elastic-job-lite-core: built
+row 6: agent (A) on io.elasticjob.lite.internal.schedule.JobRegistry#getCurrentShardingTotalCount, JDK 8
+row 6: generated ['JobRegistry_getCurrentShardingTotalCount_0_0_Test'] steps=3 cost=$0.0643 exit=Submitted other_changes=0
+row 7: copying wikidatatoolkitwdtkutil10f9711
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_007/wikidatatoolkitwdtkutil10f9711/Flaky && mvn -B install -pl wdtk-util -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 7: siblings of wdtk-util: built
+row 7: agent (A) on org.wikidata.wdtk.util.DirectoryManagerFactory#createDirectoryManager, JDK 11
+row 7: generated ['DirectoryManagerFactory_createDirectoryManager_0_0_Test'] steps=4 cost=$0.1348 exit=Submitted other_changes=0
+row 8: copying wikidatatoolkitwdtkutil10f9711
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_008/wikidatatoolkitwdtkutil10f9711/Flaky && mvn -B install -pl wdtk-util -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 8: siblings of wdtk-util: built
+row 8: agent (A) on org.wikidata.wdtk.util.DirectoryManagerFactory#createDirectoryManager, JDK 11
+row 8: generated ['DirectoryManagerFactory_createDirectoryManager_0_0_Test'] steps=5 cost=$0.1486 exit=Submitted other_changes=0
+row 9: copying wikidatatoolkitwdtkutil10f9711
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky && mvn -B install -pl wdtk-util -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 9: siblings of wdtk-util: built
+row 9: agent (A) on org.wikidata.wdtk.util.DirectoryManagerFactory#createDirectoryManager, JDK 11
+row 9: generated ['DirectoryManagerFactory_createDirectoryManager_0_0_Test'] steps=4 cost=$0.1246 exit=Submitted other_changes=0
+row 10: copying dubbodubborpcdubborpcdubboaa9f16e
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_010/dubbodubborpcdubborpcdubboaa9f16e/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 10: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 10: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.ChangeTelnetHandler#telnet, JDK 11
+row 10: generated ['ChangeTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1477 exit=Submitted other_changes=1
+row 11: copying dubbodubborpcdubborpcdubboaa9f16e
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_011/dubbodubborpcdubborpcdubboaa9f16e/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 11: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 11: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.ChangeTelnetHandler#telnet, JDK 11
+row 11: generated ['ChangeTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1384 exit=Submitted other_changes=1
+row 12: copying dubbodubborpcdubborpcdubboaa9f16e
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_012/dubbodubborpcdubborpcdubboaa9f16e/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 12: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 12: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.ChangeTelnetHandler#telnet, JDK 11
+row 12: generated ['ChangeTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1435 exit=Submitted other_changes=1
+row 13: copying shardingsphereelasticjobelasticjoblitecore23a2ab5
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_013/shardingsphereelasticjobelasticjoblitecore23a2ab5/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 13: siblings of elastic-job-lite-core: built
+row 13: agent (A) on io.elasticjob.lite.internal.failover.FailoverService#getLocalFailoverItems, JDK 8
+row 13: generated ['FailoverService_getLocalFailoverItems_0_0_Test'] steps=4 cost=$0.1678 exit=Submitted other_changes=0
+row 14: copying shardingsphereelasticjobelasticjoblitecore23a2ab5
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_014/shardingsphereelasticjobelasticjoblitecore23a2ab5/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 14: siblings of elastic-job-lite-core: built
+row 14: agent (A) on io.elasticjob.lite.internal.failover.FailoverService#getLocalFailoverItems, JDK 8
+row 14: generated ['FailoverService_getLocalFailoverItems_0_0_Test'] steps=4 cost=$0.1647 exit=Submitted other_changes=0
+row 15: copying shardingsphereelasticjobelasticjoblitecore23a2ab5
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_015/shardingsphereelasticjobelasticjoblitecore23a2ab5/Flaky && mvn -B install -pl elastic-job-lite-core -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 15: siblings of elastic-job-lite-core: built
+row 15: agent (A) on io.elasticjob.lite.internal.failover.FailoverService#getLocalFailoverItems, JDK 8
+row 15: generated ['FailoverService_getLocalFailoverItems_0_0_Test'] steps=4 cost=$0.1690 exit=Submitted other_changes=0
+row 16: copying dubbodubborpcdubborpcdubbo628ad77
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_016/dubbodubborpcdubborpcdubbo628ad77/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 16: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 16: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.PortTelnetHandler#telnet, JDK 11
+row 16: generated ['PortTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1446 exit=Submitted other_changes=1
+row 17: copying dubbodubborpcdubborpcdubbo628ad77
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_017/dubbodubborpcdubborpcdubbo628ad77/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 17: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 17: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.PortTelnetHandler#telnet, JDK 11
+row 17: generated ['PortTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1444 exit=Submitted other_changes=1
+row 18: copying dubbodubborpcdubborpcdubbo628ad77
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_018/dubbodubborpcdubborpcdubbo628ad77/Flaky && mvn -B install -pl dubbo-rpc/dubbo-rpc-dubbo,dubbo-dependencies-bom -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 18: siblings of dubbo-rpc/dubbo-rpc-dubbo: built
+row 18: agent (A) on org.apache.dubbo.rpc.protocol.dubbo.telnet.PortTelnetHandler#telnet, JDK 11
+row 18: generated ['PortTelnetHandler_telnet_0_0_Test'] steps=3 cost=$0.1512 exit=Submitted other_changes=1
+row 19: copying elasticjob294
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_019/elasticjob294/Flaky && mvn -B install -pl elasticjob-infra/elasticjob-infra-common -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 19: siblings of elasticjob-infra/elasticjob-infra-common: built
+row 19: agent (A) on org.apache.shardingsphere.elasticjob.infra.json.GsonFactory#registerTypeAdapter, JDK 8
+row 19: generated ['GsonFactory_registerTypeAdapter_0_0_Test'] steps=3 cost=$0.0598 exit=Submitted other_changes=0
+row 20: copying elasticjob294
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky && mvn -B install -pl elasticjob-infra/elasticjob-infra-common -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 20: siblings of elasticjob-infra/elasticjob-infra-common: built
+row 20: agent (A) on org.apache.shardingsphere.elasticjob.infra.json.GsonFactory#registerTypeAdapter, JDK 8
+row 20: generated ['GsonFactory_registerTypeAdapter_0_0_Test'] steps=3 cost=$0.0616 exit=Submitted other_changes=0
+row 21: copying elasticjob294
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_021/elasticjob294/Flaky && mvn -B install -pl elasticjob-infra/elasticjob-infra-common -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 21: siblings of elasticjob-infra/elasticjob-infra-common: built
+row 21: agent (A) on org.apache.shardingsphere.elasticjob.infra.json.GsonFactory#registerTypeAdapter, JDK 8
+row 21: generated ['GsonFactory_registerTypeAdapter_0_0_Test'] steps=3 cost=$0.0730 exit=Submitted other_changes=0
+row 22: copying marineapi0a1f308
+row 22: agent (A) on net.sf.marineapi.ais.parser.AISMessageFactory#create, JDK 8
+row 22: generated ['AISMessageFactory_create_0_0_Test'] steps=6 cost=$0.2035 exit=Submitted other_changes=0
+row 23: copying marineapi0a1f308
+row 23: agent (A) on net.sf.marineapi.ais.parser.AISMessageFactory#create, JDK 8
+row 23: generated ['AISMessageFactory_create_0_0_Test'] steps=4 cost=$0.1431 exit=Submitted other_changes=0
+row 24: copying marineapi0a1f308
+row 24: agent (A) on net.sf.marineapi.ais.parser.AISMessageFactory#create, JDK 8
+row 24: generated ['AISMessageFactory_create_0_0_Test'] steps=6 cost=$0.2030 exit=Submitted other_changes=0
+row 25: copying marineapi0a1f308
+row 25: agent (A) on net.sf.marineapi.ais.event.AbstractAISMessageListener#sentenceRead, JDK 8
+row 25: generated ['AbstractAISMessageListener_sentenceRead_0_0_Test'] steps=7 cost=$0.3248 exit=Submitted other_changes=0
+row 26: copying marineapi0a1f308
+row 26: agent (A) on net.sf.marineapi.ais.event.AbstractAISMessageListener#sentenceRead, JDK 8
+row 26: generated ['AbstractAISMessageListener_sentenceRead_0_0_Test'] steps=6 cost=$0.2069 exit=Submitted other_changes=0
+row 27: copying marineapi0a1f308
+row 27: agent (A) on net.sf.marineapi.ais.event.AbstractAISMessageListener#sentenceRead, JDK 8
+row 27: generated ['AbstractAISMessageListener_sentenceRead_0_0_Test'] steps=5 cost=$0.1979 exit=Submitted other_changes=0
+row 28: copying wildflynaming3a83b7b
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_028/wildflynaming3a83b7b/Flaky && mvn -B install -pl naming -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 28: siblings of naming: built
+row 28: agent (A) on org.jboss.as.naming.ServiceBasedNamingStore#lookup, JDK 8
+row 28: generated ['ServiceBasedNamingStore_lookup_0_0_Test'] steps=4 cost=$0.1943 exit=Submitted other_changes=0
+row 29: copying wildflynaming3a83b7b
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_029/wildflynaming3a83b7b/Flaky && mvn -B install -pl naming -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 29: siblings of naming: built
+row 29: agent (A) on org.jboss.as.naming.ServiceBasedNamingStore#lookup, JDK 8
+row 29: generated ['ServiceBasedNamingStore_lookup_0_0_Test'] steps=5 cost=$0.2460 exit=Submitted other_changes=0
+row 30: copying wildflynaming3a83b7b
+  build: (cd /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_030/wildflynaming3a83b7b/Flaky && mvn -B install -pl naming -am -DskipTests -Drat.skip -Dcheckstyle.skip -Denforcer.skip -Djacoco.skip -Dmaven.javadoc.skip -Danimal.sniffer.skip -Dspotbugs.skip -Dpmd.skip -Dlicense.skip -Dgpg.skip -Djapicmp.skip -Dspotless.check.skip -Dmaven.source.skip -Dmaven.repo.local=/home/dev4nshi/.m2/repository)
+row 30: siblings of naming: built
+row 30: agent (A) on org.jboss.as.naming.ServiceBasedNamingStore#lookup, JDK 8
+row 30: generated ['ServiceBasedNamingStore_lookup_0_0_Test'] steps=5 cost=$0.2467 exit=Submitted other_changes=0
