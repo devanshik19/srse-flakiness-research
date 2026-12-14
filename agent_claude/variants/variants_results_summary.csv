@@ -11,3 +11,15 @@ F,NonDex_ID,0,0
 F,NIO,1,3
 F,NOD,0,0
 F,TOTAL,3,24
+FC,OD_polluter,0,0
+FC,OD_victim,2,11
+FC,NonDex_ID,0,0
+FC,NIO,0,0
+FC,NOD,0,0
+FC,TOTAL,2,11
+FCV,OD_polluter,0,0
+FCV,OD_victim,0,0
+FCV,NonDex_ID,0,0
+FCV,NIO,0,0
+FCV,NOD,0,0
+FCV,TOTAL,0,0

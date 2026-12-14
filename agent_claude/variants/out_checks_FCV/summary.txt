@@ -1,0 +1,9 @@
+204 generated test methods in 10 files
+  flagged by any check: 19
+  rerun flaky: 0, always failed: 25
+  NonDex flaky: 0
+  NIO: {'-': 170, 'false': 34}
+  iDFlakies: {'compile_failed': 25, '-': 175, 'OD': 4}
+  od_confirm categories: {'not_by_generated': 7}
+  od_recheck categories: {'not_by_generated': 7}
+-> /home/dev4nshi/agentvariants/agent_variants_package/checks/out_checks_FCV/summary_all.csv, od_confirm_all.csv, od_recheck_all.csv
