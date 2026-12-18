@@ -1,0 +1,237 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] elasticjob                                                         [pom]
+[INFO] elasticjob-api                                                     [jar]
+[INFO] elasticjob-infra                                                   [pom]
+[INFO] elasticjob-infra-common                                            [jar]
+[INFO] 
+[INFO] ----------< org.apache.shardingsphere.elasticjob:elasticjob >-----------
+[INFO] Building elasticjob 3.1.0-SNAPSHOT                                 [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-maven-version) @ elasticjob ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-banned-dependencies) @ elasticjob ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.1.0:check (validate) @ elasticjob ---
+[INFO] 
+[INFO] --- jacoco:0.8.5:prepare-agent (default) @ elasticjob ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- remote-resources:1.5:process (process-resource-bundles) @ elasticjob ---
+[INFO] 
+[INFO] --- flatten:1.2.5:flatten (flatten) @ elasticjob ---
+[INFO] Generating flattened POM of project org.apache.shardingsphere.elasticjob:elasticjob:pom:3.1.0-SNAPSHOT...
+[INFO] 
+[INFO] --- jacoco:0.8.5:report (report) @ elasticjob ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- javadoc:2.10.3:jar (attach-javadocs) @ elasticjob ---
+[WARNING]  Parameter 'aggregate' (user property 'aggregate') is deprecated: since 2.5. Use the goals <code>javadoc:aggregate</code> and <code>javadoc:test-aggregate</code>
+instead.
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- site:3.4:attach-descriptor (attach-descriptor) @ elasticjob ---
+[INFO] 
+[INFO] --- source:2.4:jar-no-fork (attach-sources) @ elasticjob ---
+[INFO] 
+[INFO] --- apache-rat:0.12:check (default) @ elasticjob ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ elasticjob ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/.flattened-pom.xml to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob/3.1.0-SNAPSHOT/elasticjob-3.1.0-SNAPSHOT.pom
+[INFO] 
+[INFO] --------< org.apache.shardingsphere.elasticjob:elasticjob-api >---------
+[INFO] Building elasticjob-api 3.1.0-SNAPSHOT                             [2/4]
+[INFO]   from elasticjob-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-maven-version) @ elasticjob-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-banned-dependencies) @ elasticjob-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.1.0:check (validate) @ elasticjob-api ---
+[INFO] 
+[INFO] --- jacoco:0.8.5:prepare-agent (default) @ elasticjob-api ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- remote-resources:1.5:process (process-resource-bundles) @ elasticjob-api ---
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ elasticjob-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/src/main/resources
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- flatten:1.2.5:flatten (flatten) @ elasticjob-api ---
+[INFO] Generating flattened POM of project org.apache.shardingsphere.elasticjob:elasticjob-api:jar:3.1.0-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.3:compile (default-compile) @ elasticjob-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 4 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/classes
+[INFO] 
+[INFO] --- resources:2.7:testResources (default-testResources) @ elasticjob-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/src/test/resources
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.3:testCompile (default-testCompile) @ elasticjob-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 1 source file to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/test-classes
+[INFO] 
+[INFO] --- surefire:2.19.1:test (default-test) @ elasticjob-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jacoco:0.8.5:report (report) @ elasticjob-api ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jar:2.6:jar (default-jar) @ elasticjob-api ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- javadoc:2.10.3:jar (attach-javadocs) @ elasticjob-api ---
+[WARNING]  Parameter 'aggregate' (user property 'aggregate') is deprecated: since 2.5. Use the goals <code>javadoc:aggregate</code> and <code>javadoc:test-aggregate</code>
+instead.
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- site:3.4:attach-descriptor (attach-descriptor) @ elasticjob-api ---
+[INFO] 
+[INFO] --- source:2.4:jar-no-fork (attach-sources) @ elasticjob-api ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- apache-rat:0.12:check (default) @ elasticjob-api ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ elasticjob-api ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT.jar to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-api/3.1.0-SNAPSHOT/elasticjob-api-3.1.0-SNAPSHOT.jar
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/.flattened-pom.xml to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-api/3.1.0-SNAPSHOT/elasticjob-api-3.1.0-SNAPSHOT.pom
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-api/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT-sources.jar to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-api/3.1.0-SNAPSHOT/elasticjob-api-3.1.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] -------< org.apache.shardingsphere.elasticjob:elasticjob-infra >--------
+[INFO] Building elasticjob-infra 3.1.0-SNAPSHOT                           [3/4]
+[INFO]   from elasticjob-infra/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-maven-version) @ elasticjob-infra ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-banned-dependencies) @ elasticjob-infra ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.1.0:check (validate) @ elasticjob-infra ---
+[INFO] 
+[INFO] --- jacoco:0.8.5:prepare-agent (default) @ elasticjob-infra ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- remote-resources:1.5:process (process-resource-bundles) @ elasticjob-infra ---
+[INFO] 
+[INFO] --- flatten:1.2.5:flatten (flatten) @ elasticjob-infra ---
+[INFO] Generating flattened POM of project org.apache.shardingsphere.elasticjob:elasticjob-infra:pom:3.1.0-SNAPSHOT...
+[INFO] 
+[INFO] --- jacoco:0.8.5:report (report) @ elasticjob-infra ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- javadoc:2.10.3:jar (attach-javadocs) @ elasticjob-infra ---
+[WARNING]  Parameter 'aggregate' (user property 'aggregate') is deprecated: since 2.5. Use the goals <code>javadoc:aggregate</code> and <code>javadoc:test-aggregate</code>
+instead.
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- site:3.4:attach-descriptor (attach-descriptor) @ elasticjob-infra ---
+[INFO] 
+[INFO] --- source:2.4:jar-no-fork (attach-sources) @ elasticjob-infra ---
+[INFO] 
+[INFO] --- apache-rat:0.12:check (default) @ elasticjob-infra ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ elasticjob-infra ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/.flattened-pom.xml to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-infra/3.1.0-SNAPSHOT/elasticjob-infra-3.1.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ----< org.apache.shardingsphere.elasticjob:elasticjob-infra-common >----
+[INFO] Building elasticjob-infra-common 3.1.0-SNAPSHOT                    [4/4]
+[INFO]   from elasticjob-infra/elasticjob-infra-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-maven-version) @ elasticjob-infra-common ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:1.4:enforce (enforce-banned-dependencies) @ elasticjob-infra-common ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.1.0:check (validate) @ elasticjob-infra-common ---
+[INFO] 
+[INFO] --- jacoco:0.8.5:prepare-agent (default) @ elasticjob-infra-common ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- remote-resources:1.5:process (process-resource-bundles) @ elasticjob-infra-common ---
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ elasticjob-infra-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 3 resources
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- flatten:1.2.5:flatten (flatten) @ elasticjob-infra-common ---
+[INFO] Generating flattened POM of project org.apache.shardingsphere.elasticjob:elasticjob-infra-common:jar:3.1.0-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.3:compile (default-compile) @ elasticjob-infra-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 46 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/classes
+[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/src/main/java/org/apache/shardingsphere/elasticjob/infra/spi/ElasticJobServiceLoader.java: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/src/main/java/org/apache/shardingsphere/elasticjob/infra/spi/ElasticJobServiceLoader.java uses unchecked or unsafe operations.
+[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/src/main/java/org/apache/shardingsphere/elasticjob/infra/spi/ElasticJobServiceLoader.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:2.7:testResources (default-testResources) @ elasticjob-infra-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 4 resources
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.3:testCompile (default-testCompile) @ elasticjob-infra-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 35 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/test-classes
+[INFO] 
+[INFO] --- surefire:2.19.1:test (default-test) @ elasticjob-infra-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jacoco:0.8.5:report (report) @ elasticjob-infra-common ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jar:2.6:jar (default-jar) @ elasticjob-infra-common ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- javadoc:2.10.3:jar (attach-javadocs) @ elasticjob-infra-common ---
+[WARNING]  Parameter 'aggregate' (user property 'aggregate') is deprecated: since 2.5. Use the goals <code>javadoc:aggregate</code> and <code>javadoc:test-aggregate</code>
+instead.
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- site:3.4:attach-descriptor (attach-descriptor) @ elasticjob-infra-common ---
+[INFO] 
+[INFO] --- source:2.4:jar-no-fork (attach-sources) @ elasticjob-infra-common ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- apache-rat:0.12:check (default) @ elasticjob-infra-common ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ elasticjob-infra-common ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT.jar to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-infra-common/3.1.0-SNAPSHOT/elasticjob-infra-common-3.1.0-SNAPSHOT.jar
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/.flattened-pom.xml to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-infra-common/3.1.0-SNAPSHOT/elasticjob-infra-common-3.1.0-SNAPSHOT.pom
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_020/elasticjob294/Flaky/elasticjob-infra/elasticjob-infra-common/target/apache-shardingsphere-elasticjob-3.1.0-SNAPSHOT-sources.jar to /home/dev4nshi/.m2/repository/org/apache/shardingsphere/elasticjob/elasticjob-infra-common/3.1.0-SNAPSHOT/elasticjob-infra-common-3.1.0-SNAPSHOT-sources.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for elasticjob 3.1.0-SNAPSHOT:
+[INFO] 
+[INFO] elasticjob ......................................... SUCCESS [  4.349 s]
+[INFO] elasticjob-api ..................................... SUCCESS [  4.102 s]
+[INFO] elasticjob-infra ................................... SUCCESS [  0.146 s]
+[INFO] elasticjob-infra-common ............................ SUCCESS [  5.060 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.323 s
+[INFO] Finished at: 2026-11-29T15:10:11Z
+[INFO] ------------------------------------------------------------------------

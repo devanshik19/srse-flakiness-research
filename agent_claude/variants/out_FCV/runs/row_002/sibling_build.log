@@ -1,0 +1,99 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] blade                                                              [pom]
+[INFO] blade-kit                                                          [jar]
+[INFO] blade-core                                                         [jar]
+[INFO] 
+[INFO] ------------------------< com.hellokaton:blade >------------------------
+[INFO] Building blade 2.1.2.RELEASE                                       [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ blade ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/pom.xml to /home/dev4nshi/.m2/repository/com/hellokaton/blade/2.1.2.RELEASE/blade-2.1.2.RELEASE.pom
+[INFO] 
+[INFO] ----------------------< com.hellokaton:blade-kit >----------------------
+[INFO] Building blade-kit 2.1.2.RELEASE                                   [2/3]
+[INFO]   from blade-kit/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ blade-kit ---
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.1:compile (default-compile) @ blade-kit ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 31 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/target/classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/main/java/com/hellokaton/blade/kit/StringKit.java: Some input files use or override a deprecated API.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/main/java/com/hellokaton/blade/kit/StringKit.java: Recompile with -Xlint:deprecation for details.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/main/java/com/hellokaton/blade/kit/json/MapDeserializerDoubleAsIntFix.java: Some input files use unchecked or unsafe operations.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/main/java/com/hellokaton/blade/kit/json/MapDeserializerDoubleAsIntFix.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ blade-kit ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.1:testCompile (default-testCompile) @ blade-kit ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 23 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/target/test-classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/test/java/com/hellokaton/blade/kit/CollectionKitTest.java: Some input files use unchecked or unsafe operations.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/src/test/java/com/hellokaton/blade/kit/CollectionKitTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:2.17:test (default-test) @ blade-kit ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.1.2:jar (default-jar) @ blade-kit ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/target/blade-kit-2.1.2.RELEASE.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ blade-kit ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/pom.xml to /home/dev4nshi/.m2/repository/com/hellokaton/blade-kit/2.1.2.RELEASE/blade-kit-2.1.2.RELEASE.pom
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-kit/target/blade-kit-2.1.2.RELEASE.jar to /home/dev4nshi/.m2/repository/com/hellokaton/blade-kit/2.1.2.RELEASE/blade-kit-2.1.2.RELEASE.jar
+[INFO] 
+[INFO] ---------------------< com.hellokaton:blade-core >----------------------
+[INFO] Building blade-core 2.1.2.RELEASE                                  [3/3]
+[INFO]   from blade-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ blade-core ---
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.1:compile (default-compile) @ blade-core ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 141 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/target/classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/main/java/com/hellokaton/blade/ioc/bean/ClassInfo.java: Some input files use or override a deprecated API.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/main/java/com/hellokaton/blade/ioc/bean/ClassInfo.java: Recompile with -Xlint:deprecation for details.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/main/java/com/hellokaton/blade/mvc/http/Request.java: Some input files use unchecked or unsafe operations.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/main/java/com/hellokaton/blade/mvc/http/Request.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ blade-core ---
+[INFO] Copying 11 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.1:testCompile (default-testCompile) @ blade-core ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 63 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/target/test-classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/test/java/benchmark/UrlRouterBenchMark.java: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/test/java/benchmark/UrlRouterBenchMark.java uses or overrides a deprecated API.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/test/java/benchmark/UrlRouterBenchMark.java: Recompile with -Xlint:deprecation for details.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/test/java/com/hellokaton/blade/ioc/OrderComparatorTest.java: Some input files use unchecked or unsafe operations.
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/src/test/java/com/hellokaton/blade/ioc/OrderComparatorTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:2.17:test (default-test) @ blade-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.1.2:jar (default-jar) @ blade-core ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/target/blade-core-2.1.2.RELEASE.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ blade-core ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/pom.xml to /home/dev4nshi/.m2/repository/com/hellokaton/blade-core/2.1.2.RELEASE/blade-core-2.1.2.RELEASE.pom
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/FCV_row_002/blade=blade-core=e925dea/Flaky/blade-core/target/blade-core-2.1.2.RELEASE.jar to /home/dev4nshi/.m2/repository/com/hellokaton/blade-core/2.1.2.RELEASE/blade-core-2.1.2.RELEASE.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for blade 2.1.2.RELEASE:
+[INFO] 
+[INFO] blade .............................................. SUCCESS [  0.280 s]
+[INFO] blade-kit .......................................... SUCCESS [  5.972 s]
+[INFO] blade-core ......................................... SUCCESS [  6.245 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.709 s
+[INFO] Finished at: 2026-11-29T16:16:52Z
+[INFO] ------------------------------------------------------------------------

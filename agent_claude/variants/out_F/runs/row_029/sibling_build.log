@@ -1,0 +1,222 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.wildfly:wildfly-ts-integ-smoke:jar:15.0.0.Alpha1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: log4j:log4j:jar -> duplicate declaration of version (?) @ line 81, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] WildFly: Parent Aggregator                                         [pom]
+[INFO] WildFly: Naming Subsystem                                          [jar]
+[INFO] 
+[INFO] ---------------------< org.wildfly:wildfly-parent >---------------------
+[INFO] Building WildFly: Parent Aggregator 15.0.0.Alpha1-SNAPSHOT         [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (ban-bad-dependencies) @ wildfly-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (enforce-java-version) @ wildfly-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (enforce-maven-version) @ wildfly-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- buildnumber:1.4:create (get-scm-revision) @ wildfly-parent ---
+[INFO] Executing: /bin/sh -c cd '/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky' && 'git' 'rev-parse' '--verify' 'HEAD'
+[INFO] Working directory: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky
+[INFO] Storing buildNumber: UNKNOWN at timestamp: 1795967138174
+[WARNING] Cannot get the branch information from the git repository: 
+Detecting the current branch failed: fatal: not a git repository (or any of the parent directories): .git
+
+[INFO] Executing: /bin/sh -c cd '/home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky' && 'git' 'rev-parse' '--verify' 'HEAD'
+[INFO] Working directory: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky
+[INFO] Storing buildScmBranch: UNKNOWN_BRANCH
+[INFO] 
+[INFO] --- checkstyle:3.0.0:checkstyle (check-style) @ wildfly-parent ---
+[INFO] 
+[INFO] --- source:3.0.1:jar-no-fork (attach-sources) @ wildfly-parent ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ wildfly-parent ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/pom.xml to /home/dev4nshi/.m2/repository/org/wildfly/wildfly-parent/15.0.0.Alpha1-SNAPSHOT/wildfly-parent-15.0.0.Alpha1-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------------------< org.wildfly:wildfly-naming >---------------------
+[INFO] Building WildFly: Naming Subsystem 15.0.0.Alpha1-SNAPSHOT          [2/2]
+[INFO]   from naming/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (ban-bad-dependencies) @ wildfly-naming ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (enforce-java-version) @ wildfly-naming ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.0.0-M2:enforce (enforce-maven-version) @ wildfly-naming ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- buildnumber:1.4:create (get-scm-revision) @ wildfly-naming ---
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ wildfly-naming ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 10 resources
+[INFO] 
+[INFO] --- compiler:3.7.0:compile (default-compile) @ wildfly-naming ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 89 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/target/classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ContextManagedReferenceFactory.java:[29,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[58,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[63,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/logging/NamingLogger.java:[48,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[26,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[27,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[28,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReferenceFactory.java:[27,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[30,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[31,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[36,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextBinderService.java:[28,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingStoreService.java:[30,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextsService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ExternalContextObjectFactory.java:[24,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/WritableServiceBasedNamingStore.java:[36,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[6,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[11,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/management/JndiViewExtensionRegistry.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[24,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[25,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[26,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[28,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[34,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[35,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReference.java:[24,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/RuntimeBindReleaseService.java:[26,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[32,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/context/ModularReference.java:[28,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ContextManagedReferenceFactory.java:[29,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[58,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[63,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/logging/NamingLogger.java:[48,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[26,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[27,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[28,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReferenceFactory.java:[27,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[30,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[31,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[36,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextBinderService.java:[28,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingStoreService.java:[30,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextsService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ExternalContextObjectFactory.java:[24,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/WritableServiceBasedNamingStore.java:[36,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[6,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[11,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/management/JndiViewExtensionRegistry.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[24,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[25,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[26,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[28,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[34,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[35,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReference.java:[24,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/RuntimeBindReleaseService.java:[26,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[32,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/context/ModularReference.java:[28,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/target/generated-sources/annotations/org/jboss/as/naming/logging/NamingLogger_$logger.java:[19,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ContextManagedReferenceFactory.java:[29,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[58,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/subsystem/NamingBindingAdd.java:[63,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/BinderService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/logging/NamingLogger.java:[48,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[26,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[27,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java:[28,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReferenceFactory.java:[27,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[30,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[31,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/RemoteNamingServerService.java:[36,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextBinderService.java:[28,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingStoreService.java:[30,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/ExternalContextsService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ExternalContextObjectFactory.java:[24,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/WritableServiceBasedNamingStore.java:[36,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[6,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/DefaultNamespaceContextSelectorService.java:[11,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/management/JndiViewExtensionRegistry.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[24,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[25,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ManagedReferenceInjector.java:[26,27] org.jboss.msc.value.ImmediateValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[28,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/service/NamingService.java:[33,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[34,28] org.jboss.msc.inject.InjectionException in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/ContextNames.java:[35,28] org.jboss.msc.inject.Injector in org.jboss.msc.inject has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ValueManagedReference.java:[24,27] org.jboss.msc.value.Value in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/RuntimeBindReleaseService.java:[26,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[27,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/remote/HttpRemoteNamingServerService.java:[32,27] org.jboss.msc.value.InjectedValue in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/context/ModularReference.java:[28,25] org.jboss.modules.ModuleIdentifier in org.jboss.modules has been deprecated
+[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/ContextManagedReferenceFactory.java: Some input files additionally use or override a deprecated API.
+[INFO] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/main/java/org/jboss/as/naming/deployment/NamingLookupValue.java: Some input files additionally use unchecked or unsafe operations.
+[INFO] 
+[INFO] --- checkstyle:3.0.0:checkstyle (check-style) @ wildfly-naming ---
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ wildfly-naming ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.7.0:testCompile (default-testCompile) @ wildfly-naming ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 12 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/target/test-classes
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[38,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[44,27] org.jboss.msc.value.Values in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[38,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[44,27] org.jboss.msc.value.Values in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[38,29] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[44,27] org.jboss.msc.value.Values in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[403,47] org.jboss.msc.service.Service in org.jboss.msc.service has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[413,57] org.jboss.msc.value.Values in org.jboss.msc.value has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/ServiceBasedNamingStoreTestCase.java:[403,18] <T>addService(org.jboss.msc.service.ServiceName,org.jboss.msc.service.Service<T>) in org.jboss.msc.service.ServiceTarget has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java:[70,18] <T>addService(org.jboss.msc.service.ServiceName,org.jboss.msc.service.Service<T>) in org.jboss.msc.service.ServiceTarget has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java:[96,18] <T>addService(org.jboss.msc.service.ServiceName,org.jboss.msc.service.Service<T>) in org.jboss.msc.service.ServiceTarget has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java:[329,187] getValue() in org.jboss.msc.service.ServiceController has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java:[359,190] getValue() in org.jboss.msc.service.ServiceController has been deprecated
+[WARNING] /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/src/test/java/org/jboss/as/naming/WritableServiceBasedNamingStoreTestCase.java:[361,190] getValue() in org.jboss.msc.service.ServiceController has been deprecated
+[INFO] 
+[INFO] --- surefire:2.22.0:test (default-test) @ wildfly-naming ---
+[WARNING]  Parameter 'systemProperties' is deprecated: Use systemPropertyVariables instead.
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.1.0:jar (default-jar) @ wildfly-naming ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/target/wildfly-naming-15.0.0.Alpha1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- source:3.0.1:jar-no-fork (attach-sources) @ wildfly-naming ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:2.5.2:install (default-install) @ wildfly-naming ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/target/wildfly-naming-15.0.0.Alpha1-SNAPSHOT.jar to /home/dev4nshi/.m2/repository/org/wildfly/wildfly-naming/15.0.0.Alpha1-SNAPSHOT/wildfly-naming-15.0.0.Alpha1-SNAPSHOT.jar
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/F_row_029/wildflynaming3a83b7b/Flaky/naming/pom.xml to /home/dev4nshi/.m2/repository/org/wildfly/wildfly-naming/15.0.0.Alpha1-SNAPSHOT/wildfly-naming-15.0.0.Alpha1-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for WildFly: Parent Aggregator 15.0.0.Alpha1-SNAPSHOT:
+[INFO] 
+[INFO] WildFly: Parent Aggregator ......................... SUCCESS [  2.282 s]
+[INFO] WildFly: Naming Subsystem .......................... SUCCESS [  6.876 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.411 s
+[INFO] Finished at: 2026-11-29T15:45:46Z
+[INFO] ------------------------------------------------------------------------

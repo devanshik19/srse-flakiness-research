@@ -1,0 +1,79 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Wikidata Toolkit                                                   [pom]
+[INFO] Wikidata Toolkit Utilities                                         [jar]
+[INFO] 
+[INFO] -------------------< org.wikidata.wdtk:wdtk-parent >--------------------
+[INFO] Building Wikidata Toolkit 0.12.0-SNAPSHOT                          [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.4:prepare-agent (prepare-agent) @ wdtk-parent ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- license:1.20:update-file-header (first) @ wdtk-parent ---
+[WARNING] No file to scan.
+[INFO] 
+[INFO] 
+[INFO] --- license:1.20:update-project-license (first) @ wdtk-parent ---
+[INFO] Will create or update license file [apache_v2] to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/LICENSE.txt
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ wdtk-parent ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/pom.xml to /home/dev4nshi/.m2/repository/org/wikidata/wdtk/wdtk-parent/0.12.0-SNAPSHOT/wdtk-parent-0.12.0-SNAPSHOT.pom
+[INFO] 
+[INFO] --------------------< org.wikidata.wdtk:wdtk-util >---------------------
+[INFO] Building Wikidata Toolkit Utilities 0.12.0-SNAPSHOT                [2/2]
+[INFO]   from wdtk-util/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.4:prepare-agent (prepare-agent) @ wdtk-util ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- license:1.20:update-file-header (first) @ wdtk-util ---
+[INFO] Will search files to update from root /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/src/main/java
+[INFO] Will search files to update from root /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/src/test/java
+[INFO] Scan 14 files header done in 38.595ms.
+[INFO] All files are up-to-date.
+[INFO] 
+[INFO] --- license:1.20:update-project-license (first) @ wdtk-util ---
+[INFO] Will create or update license file [apache_v2] to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/LICENSE.txt
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ wdtk-util ---
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/src/main/resources
+[INFO] Copying 1 resource from target/generated-sources/license to target/classes
+[INFO] 
+[INFO] --- compiler:3.8.0:compile (default-compile) @ wdtk-util ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 9 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ wdtk-util ---
+[INFO] skip non existing resourceDirectory /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ wdtk-util ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 5 source files to /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/target/test-classes
+[INFO] 
+[INFO] --- surefire:2.17:test (default-test) @ wdtk-util ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.1.2:jar (default-jar) @ wdtk-util ---
+[INFO] Building jar: /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/target/wdtk-util-0.12.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ wdtk-util ---
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/pom.xml to /home/dev4nshi/.m2/repository/org/wikidata/wdtk/wdtk-util/0.12.0-SNAPSHOT/wdtk-util-0.12.0-SNAPSHOT.pom
+[INFO] Installing /home/dev4nshi/agentvariants/agent_variants_package/agent_experiment/work/A_row_009/wikidatatoolkitwdtkutil10f9711/Flaky/wdtk-util/target/wdtk-util-0.12.0-SNAPSHOT.jar to /home/dev4nshi/.m2/repository/org/wikidata/wdtk/wdtk-util/0.12.0-SNAPSHOT/wdtk-util-0.12.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Wikidata Toolkit 0.12.0-SNAPSHOT:
+[INFO] 
+[INFO] Wikidata Toolkit ................................... SUCCESS [  1.958 s]
+[INFO] Wikidata Toolkit Utilities ......................... SUCCESS [  2.345 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.577 s
+[INFO] Finished at: 2026-11-29T14:57:58Z
+[INFO] ------------------------------------------------------------------------
